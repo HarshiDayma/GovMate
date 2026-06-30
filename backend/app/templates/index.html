@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GovMate - Smart Civic Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:
+        url("/static/images/dashboard-bg.jpeg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    color:#1f2937;
+    min-height:100vh;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    width:100%;
+    background:#175990;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 28px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+/* BRAND */
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand img{
+    width:62px;
+    height:62px;
+    object-fit:contain;
+}
+
+.brand-text{
+    display:flex;
+    flex-direction:column;
+}
+
+.brand-text h2{
+    margin:0;
+    font-size:26px;
+    font-weight:700;
+    line-height:1;
+}
+
+.brand-text small{
+    margin-top:5px;
+    color:#dbeafe;
+    font-size:14px;
+}
+
+/* SEARCH */
+
+.search-box{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    min-width:260px;
+}
+
+.search-box input{
+    width:100%;
+    max-width:450px;
+    padding:13px 16px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+    background:white;
+}
+
+/* NAVIGATION */
+
+.nav-buttons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.nav-buttons button{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.18);
+    color:white;
+    padding:10px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.nav-buttons button:hover{
+    background:rgba(255,255,255,0.2);
+}
+
+.login-btn{
+    background:white !important;
+    color:#175990 !important;
+    border:none !important;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    padding:60px 20px 40px;
+    text-align:center;
+    background:linear-gradient(to right,#e8f1ff,#f8fbff);
+}
+
+.hero h1{
+    font-size:44px;
+    color:#0f172a;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:850px;
+    margin:auto;
+    color:#475569;
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* ================= STATS ================= */
+
+.stats-bar{
+    max-width:1250px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:0 20px;
+}
+
+.stat-card{
+    background:white;
+    padding:24px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-4px);
+}
+
+.stat-icon{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.stat-card h2{
+    color:#175990;
+    margin-bottom:8px;
+    font-size:30px;
+}
+
+.stat-card p{
+    color:#64748b;
+    font-size:15px;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+    text-align:center;
+    margin-top:50px;
+    margin-bottom:30px;
+}
+
+.section-title h2{
+    font-size:34px;
+    color:#0f172a;
+}
+
+.section-title p{
+    margin-top:10px;
+    color:#64748b;
+}
+
+/* ================= GRID ================= */
+
+.grid{
+    max-width:1250px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding:20px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:white;
+    border-radius:22px;
+    padding:28px;
+    cursor:pointer;
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    border:1px solid #eef2f7;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:linear-gradient(to right,#175990,#4f9fe8);
+}
+
+.card-icon{
+    width:65px;
+    height:65px;
+    border-radius:18px;
+    background:#edf5ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    font-size:23px;
+    color:#0f172a;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#64748b;
+    line-height:1.7;
+    font-size:15px;
+}
+
+/* BADGE */
+
+.badge{
+    display:inline-block;
+    margin-top:18px;
+    background:#e8f1ff;
+    color:#175990;
+    padding:7px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    margin-top:70px;
+    background:#0f172a;
+    color:#cbd5e1;
+    text-align:center;
+    padding:25px 20px;
+}
+
+.footer h3{
+    color:white;
+    margin-bottom:8px;
+}
+
+.banner-section{
+    width:100%;
+    margin:0;
+    padding:0;
+}
+
+.banner-section img{
+    width:100%;
+    height:320px;
+    object-fit:95%;
+    display:block;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    background: white;
+    min-width: 180px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.dropdown-content a {
+    color: #0f172a;
+    padding: 12px 14px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background: #f1f5f9;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+
+/* logout special style */
+.logout-link {
+    color: #ef4444;
+    font-weight: 600;
+}
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .search-box{
+        width:100%;
+    }
+
+    .search-box input{
+        max-width:100%;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .brand img{
+        width:55px;
+        height:55px;
+    }
+
+    .brand-text h2{
+        font-size:22px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats-bar{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+            <h2>GovMate</h2>
+            <small>Smart Civic Services Portal</small>
+        </div>
+
+    </div>
+
+    <!-- SEARCH BAR -->
+
+    <div class="search-box">
+        <input 
+            type="text"
+            id="searchInput"
+            placeholder="Search services, schemes, documents..."
+        >
+    </div>
+
+    <div class="nav-buttons">
+
+        <button onclick="goTo('/')">
+            Home
+        </button>
+
+        <button onclick="goTo('/news')">
+            News
+        </button>
+
+        <button onclick="goTo('/help')">
+            Help
+        </button>
+
+        <div class="dropdown">
+            <button class="dropbtn" onclick="toggleDropdown(event)">
+                👤 Profile ▾
+            </button>
+
+            <div class="dropdown-content" id="dropdownMenu">
+                <a href="/profile">My Profile</a>
+                <a href="/settings">Settings</a>
+
+                <hr>
+
+                <a href="/logout" class="logout-link">Logout</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= HERO ================= -->
+
+<section class="banner-section">
+    <img src="/static/images/banner.jpeg">
+</section>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<div class="stats-bar">
+
+    <div class="stat-card">
+        <div class="stat-icon">📄</div>
+        <h2>120+</h2>
+        <p>Government Services</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🏛️</div>
+        <h2>80+</h2>
+        <p>Welfare Schemes</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📞</div>
+        <h2>24/7</h2>
+        <p>Civic Support</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <h2>Smart</h2>
+        <p>Digital Governance</p>
+    </div>
+
+</div>
+
+<!-- ================= SECTION TITLE ================= -->
+
+<div class="section-title">
+
+    <h2>Citizen Services</h2>
+
+    <p>
+        Quick access to essential government and civic facilities
+    </p>
+
+</div>
+
+<!-- ================= GRID ================= -->
+
+<div class="grid" id="servicesGrid">
+
+    <!-- REPORT -->
+
+    <div class="card" onclick="location.href='/report'">
+
+        <div class="card-icon">🚧</div>
+
+        <h3>Report Issue</h3>
+
+        <p>
+            Submit complaints related to roads,
+            electricity, sanitation, water supply,
+            drainage, and other civic issues.
+        </p>
+
+        <div class="badge">
+            Public Complaints
+        </div>
+
+    </div>
+
+    <!-- TRACKER -->
+
+    <div class="card" onclick="location.href='/issues'">
+
+        <div class="card-icon">📊</div>
+
+        <h3>Issue Tracker</h3>
+
+        <p>
+            Monitor all reported complaints,
+            view progress updates,
+            and resolution status in real time.
+        </p>
+
+        <div class="badge">
+            Complaint Monitoring
+        </div>
+
+    </div>
+
+    <!-- STATUS -->
+
+    <div class="card" onclick="location.href='/status'">
+
+        <div class="card-icon">⏱️</div>
+
+        <h3>Response Tracking</h3>
+
+        <p>
+            Track department response time,
+            complaint escalation,
+            and service efficiency digitally.
+        </p>
+
+        <div class="badge">
+            Live Updates
+        </div>
+
+    </div>
+
+    <!-- CHATBOT -->
+
+    <div class="card" onclick="location.href='/chatbot'">
+
+        <div class="card-icon">🤖</div>
+
+        <h3>GovMate Assistant</h3>
+
+        <p>
+            AI-powered civic assistant to answer
+            questions about services,
+            schemes, complaints, and departments.
+        </p>
+
+        <div class="badge">
+            AI Assistance
+        </div>
+
+    </div>
+
+    <!-- AUTHORITIES -->
+
+    <div class="card" onclick="location.href='/contact'">
+
+        <div class="card-icon">📞</div>
+
+        <h3>Authorities Directory</h3>
+
+        <p>
+            Contact emergency services,
+            municipal departments,
+            helplines, and civic authorities quickly.
+        </p>
+
+        <div class="badge">
+            Emergency Support
+        </div>
+
+    </div>
+
+    <!-- SCHEMES -->
+
+    <div class="card" onclick="location.href='/schemes'">
+
+        <div class="card-icon">🏛️</div>
+
+        <h3>Government Schemes</h3>
+
+        <p>
+            Explore welfare programs,
+            scholarships, healthcare benefits,
+            farmer schemes, and citizen support initiatives.
+        </p>
+
+        <div class="badge">
+            Welfare Programs
+        </div>
+
+    </div>
+
+    <!-- DOCUMENTS -->
+
+    <div class="card" onclick="location.href='/document-services'">
+
+        <div class="card-icon">📄</div>
+
+        <h3>Document Services</h3>
+
+        <p>
+            Apply for birth certificates,
+            caste certificates, income certificates,
+            and other official documents online.
+        </p>
+
+        <div class="badge">
+            Digital Certificates
+        </div>
+
+    </div>
+
+    <!-- FEEDBACK -->
+
+    <div class="card" onclick="location.href='/feedback'">
+
+        <div class="card-icon">⭐</div>
+
+        <h3>Citizen Feedback</h3>
+
+        <p>
+            Share feedback about public services,
+            report service quality issues,
+            and help improve governance.
+        </p>
+
+        <div class="badge">
+            Public Participation
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    <h3>GovMate Portal</h3>
+
+    <p>
+        Empowering Citizens Through Smart Digital Governance
+    </p>
+
+</div>
+
+<script>
+
+function goTo(path){
+    window.location.href = path;
+}
+
+/* ================= SEARCH FUNCTION ================= */
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function(){
+
+    const searchValue = this.value.toLowerCase();
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        const cardText = card.innerText.toLowerCase();
+
+        if(cardText.includes(searchValue)){
+
+            card.style.display = "block";
+
+        } else {
+
+            card.style.display = "none";
+        }
+
+    });
+
+});
+
+</script>
+<script>
+function toggleDropdown(){
+    const menu = document.getElementById("dropdownMenu");
+    menu.classList.toggle("show");
+}
+
+// close when clicking outside
+window.addEventListener("click", function(e){
+    const menu = document.getElementById("dropdownMenu");
+    const button = document.querySelector(".dropbtn");
+
+    if (!button.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove("show");
+    }
+});
+</script>
+</body>
+</html>

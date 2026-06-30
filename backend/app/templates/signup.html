@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GovMate Signup</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,0.12),
+        rgba(255,255,255,0.12)
+    ),
+    url("{{ url_for('static', filename='images/login-bg-2.jpeg') }}");
+
+    background-size:97%;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    padding-right:10%;
+
+    overflow:hidden;
+}
+
+
+/* HELP BOX */
+
+.help-box{
+    position:absolute;
+
+    top:35px;
+    right:50px;
+
+    background:white;
+
+    padding:16px 22px;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+
+    font-size:14px;
+
+    color:#173A8C;
+
+    font-weight:600;
+}
+
+
+/* SIGNUP PANEL */
+
+.signup-panel{
+
+    width:400px;
+
+    min-height:400px;
+
+    background:rgba(255,255,255,0.97);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:30px;
+
+    padding:30px;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,0.18);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+
+    position:relative;
+
+    left:-95px;
+    top:-20px;
+}
+
+
+/* ICON */
+
+.icon-circle{
+
+    width:100px;
+    height:100px;
+
+    background:#f4f6ff;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.icon-circle img{
+    width:55px;
+}
+
+
+/* TITLE */
+
+.signup-panel h1{
+
+    text-align:center;
+
+    color:#173A8C;
+
+    font-size:38px;
+
+    margin-bottom:10px;
+}
+
+.signup-panel p{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:30px;
+}
+
+
+/* INPUTS */
+
+.input-box{
+
+    width:100%;
+
+    height:62px;
+
+    border:1.5px solid #dcdcdc;
+
+    border-radius:16px;
+
+    padding:0 20px;
+
+    margin-bottom:18px;
+
+    font-size:16px;
+
+    background:#fafafa;
+
+    outline:none;
+
+    transition:.3s;
+}
+
+.input-box:focus{
+
+    border-color:#173A8C;
+
+    background:white;
+
+    box-shadow:
+    0 0 0 4px rgba(23,58,140,0.10);
+}
+
+
+/* BUTTON */
+
+.signup-btn{
+
+    width:100%;
+
+    height:62px;
+
+    border:none;
+
+    background:#173A8C;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    margin-top:10px;
+
+    transition:.3s;
+}
+
+.signup-btn:hover{
+
+    background:#12337d;
+
+    transform:translateY(-2px);
+}
+
+
+/* LOGIN LINK */
+
+.bottom-text{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    font-size:15px;
+}
+
+.bottom-text a{
+
+    color:#173A8C;
+
+    text-decoration:none;
+
+    font-weight:700;
+}
+
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    body{
+        justify-content:center;
+        padding:20px;
+    }
+
+    .signup-panel{
+        width:100%;
+        max-width:450px;
+        left:0;
+        top:0;
+    }
+
+    .help-box{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="help-box">
+
+    Need Help?
+    <br>
+
+    <span style="font-weight:normal;color:#666;">
+        We're here to assist you
+    </span>
+
+</div>
+
+
+<div class="signup-panel">
+
+    <div style="text-align:center; margin-bottom:25px;">
+
+    <img
+    src="{{ url_for('static', filename='images/govmate-logo.jpeg') }}"
+    style="
+        width:220px;
+        max-width:100%;
+        margin-bottom:12px;
+    ">
+
+    <p style="
+        color:#6b7280;
+        font-size:15px;
+        line-height:1.5;
+        margin-bottom:18px;
+    ">
+        Simplifying government services, one click at a time.
+    </p>
+
+    <h1 style="
+        color:#173A8C;
+        font-size:32px;
+        font-weight:700;
+        margin-bottom:6px;
+    ">
+        Create Account
+    </h1>
+
+    <p style="
+        color:#6b7280;
+        font-size:14px;
+        margin-bottom:0;
+    ">
+        Join GovMate and access government services easily
+    </p>
+
+</div>
+
+    <form method="POST">
+
+        <input
+        type="text"
+        name="username"
+        placeholder="Full Name"
+        class="input-box"
+        required>
+
+        <input
+        type="email"
+        name="email"
+        placeholder="Email Address"
+        class="input-box"
+        required>
+
+        <input
+        type="password"
+        name="password"
+        placeholder="Create Password"
+        class="input-box"
+        required>
+
+        <button type="submit" class="signup-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="bottom-text">
+
+        Already have an account?
+
+        <a href="/login">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

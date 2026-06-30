@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - GovMate</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#eef4ff,#f7f9fc);
+    min-height:100vh;
+    padding:40px;
+}
+
+/* MAIN WRAPPER */
+.wrapper{
+    max-width:1100px;
+    margin:auto;
+}
+
+/* HEADER CARD */
+.header-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+/* AVATAR */
+.avatar{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#175990,#4f9fe8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+}
+
+/* USER INFO */
+.user-info h1{
+    font-size:26px;
+    color:#0f172a;
+    margin-bottom:6px;
+}
+
+.user-info p{
+    color:#64748b;
+    margin:4px 0;
+}
+
+/* BADGE */
+.badge{
+    display:inline-block;
+    margin-top:8px;
+    padding:6px 14px;
+    background:#e8f1ff;
+    color:#175990;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 28px rgba(0,0,0,0.12);
+}
+
+.card h3{
+    color:#175990;
+    margin-bottom:12px;
+    font-size:18px;
+}
+
+.card p{
+    color:#475569;
+    line-height:1.6;
+    font-size:14px;
+}
+
+/* INFO LIST */
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #f1f5f9;
+    font-size:14px;
+}
+
+.info-row:last-child{
+    border:none;
+}
+
+/* BUTTONS */
+.actions{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:12px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:#175990;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#0f4672;
+}
+
+.btn-outline{
+    border:2px solid #175990;
+    color:#175990;
+    background:white;
+}
+
+.btn-outline:hover{
+    background:#175990;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- HEADER -->
+    <div class="header-card">
+
+        <div class="avatar">
+            {{ user.name[0] if user else "U" }}
+        </div>
+
+        <div class="user-info">
+            <h1>{{ user.name if user else "Guest User" }}</h1>
+            <p>📧 {{ user.email if user else "not-available@govmate.in" }}</p>
+            <p>📞 {{ user.phone if user else "+91 XXXXX XXXXX" }}</p>
+
+            <div class="badge">
+                Citizen Account • Active
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+        <!-- ACCOUNT INFO -->
+        <div class="card">
+            <h3>Account Information</h3>
+
+            <div class="info-row">
+                <span>User ID</span>
+                <span>#GM2026</span>
+            </div>
+
+            <div class="info-row">
+                <span>Status</span>
+                <span>Verified</span>
+            </div>
+
+            <div class="info-row">
+                <span>Role</span>
+                <span>Citizen</span>
+            </div>
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="card">
+            <h3>Activity Overview</h3>
+
+            <div class="info-row">
+                <span>Complaints Filed</span>
+                <span>--</span>
+            </div>
+
+            <div class="info-row">
+                <span>Resolved Issues</span>
+                <span>--</span>
+            </div>
+
+            <div class="info-row">
+                <span>Pending Requests</span>
+                <span>--</span>
+            </div>
+        </div>
+
+        <!-- SUPPORT -->
+        <div class="card">
+            <h3>Support & Security</h3>
+
+            <div class="info-row">
+                <span>Account Security</span>
+                <span>Strong</span>
+            </div>
+
+            <div class="info-row">
+                <span>2FA</span>
+                <span>Disabled</span>
+            </div>
+
+            <div class="info-row">
+                <span>Last Login</span>
+                <span>Today</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+
+        <a href="/settings" class="btn btn-primary">
+            ⚙️ Edit Settings
+        </a>
+
+        <a href="/" class="btn btn-outline">
+            🏠 Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GovMate Document Services</title>
+
+<!-- PDF LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:#eef3f9;
+    color:#1e293b;
+    min-height:100vh;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    width:100%;
+    background:#175990;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 30px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.12);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.brand img{
+    width:62px;
+    height:62px;
+}
+
+.brand-text h2{
+    font-size:25px;
+    margin:0;
+    font-weight:700;
+}
+
+.brand-text small{
+    color:#dbeafe;
+    font-size:14px;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    padding:40px 20px;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:linear-gradient(
+        135deg,
+        #175990,
+        #2563eb
+    );
+
+    border-radius:24px;
+    padding:50px;
+    color:white;
+    margin-bottom:30px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.12);
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:14px;
+}
+
+.hero p{
+    max-width:700px;
+    line-height:1.8;
+    color:#dbeafe;
+    font-size:16px;
+}
+
+/* ================= FILTER BAR ================= */
+
+.filter-bar{
+    background:white;
+    padding:24px;
+    border-radius:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:30px;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,0.06);
+}
+
+.search-box,
+.select-box{
+    position:relative;
+}
+
+.search-box i,
+.select-box i{
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#64748b;
+}
+
+input,
+select{
+    width:100%;
+    padding:15px 18px 15px 48px;
+    border-radius:14px;
+    border:1px solid #dbeafe;
+    background:#f8fbff;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus{
+    border-color:#2563eb;
+    background:white;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.08);
+}
+
+/* ================= DOCUMENT GRID ================= */
+
+.doc-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:22px;
+    align-items:start;
+}
+
+/* ================= DOCUMENT CARD ================= */
+
+.doc-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    transition:0.3s;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,0.06);
+
+    border:1px solid #e2e8f0;
+}
+
+.doc-card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,0.10);
+}
+
+/* ================= CARD HEADER ================= */
+
+.doc-header{
+    padding:22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    background:#ffffff;
+}
+
+.doc-title{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.doc-icon{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:#dbeafe;
+    color:#2563eb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.doc-name{
+    font-size:18px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.doc-dept{
+    font-size:13px;
+    margin-top:4px;
+    color:#64748b;
+}
+
+.expand{
+    color:#2563eb;
+    font-size:18px;
+}
+
+/* ================= DETAILS ================= */
+
+.doc-details{
+    display:none;
+    padding:0 22px 22px 22px;
+    border-top:1px solid #f1f5f9;
+}
+
+.section{
+    margin-top:18px;
+}
+
+.section h4{
+    margin-bottom:10px;
+    color:#175990;
+    font-size:15px;
+}
+
+.process{
+    line-height:1.7;
+    color:#475569;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin-bottom:8px;
+    color:#475569;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-row{
+    display:flex;
+    gap:12px;
+    margin-top:22px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+    font-size:14px;
+}
+
+.pdf-btn{
+    background:#175990;
+    color:white;
+}
+
+.pdf-btn:hover{
+    background:#12466f;
+}
+
+.copy-btn{
+    background:#e2e8f0;
+    color:#0f172a;
+}
+
+.copy-btn:hover{
+    background:#cbd5e1;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    background:white;
+    border-radius:20px;
+    padding:60px;
+    text-align:center;
+    color:#64748b;
+    box-shadow:0 4px 18px rgba(0,0,0,0.05);
+}
+
+.empty i{
+    font-size:50px;
+    margin-bottom:20px;
+    color:#94a3b8;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:35px;
+    text-decoration:none;
+    background:#175990;
+    color:white;
+    padding:14px 22px;
+    border-radius:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#12466f;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:850px){
+
+    .hero{
+        padding:35px 28px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .filter-bar{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .brand img{
+        width:52px;
+        height:52px;
+    }
+
+    .brand-text h2{
+        font-size:20px;
+    }
+
+    .hero h1{
+        font-size:28px;
+    }
+
+    .doc-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+            <h2>GovMate</h2>
+            <small>Smart Civic Document Services</small>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <h1>
+                📄 Government Document Services
+            </h1>
+
+            <p>
+                Search and explore official government documents,
+                required paperwork, application procedures,
+                certificates, approvals, and civic services
+                from multiple departments in one place.
+            </p>
+
+        </div>
+
+        <!-- FILTER BAR -->
+
+        <div class="filter-bar">
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <i class="fas fa-search"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search any document like Birth Certificate, Income Certificate..."
+                    onkeyup="searchDocuments()"
+                >
+
+            </div>
+
+            <!-- SELECT -->
+
+            <div class="select-box">
+
+                <i class="fas fa-building"></i>
+
+                <select
+                    id="officeType"
+                    onchange="showDocuments()"
+                >
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    <option value="municipal">
+                        Municipal Corporation
+                    </option>
+
+                    <option value="gram">
+                        Gram Panchayat
+                    </option>
+
+                    <option value="tehsil">
+                        Tehsil Office
+                    </option>
+
+                    <option value="court">
+                        Court Services
+                    </option>
+
+                    <option value="post">
+                        Post Office
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- DOCUMENT LIST -->
+
+        <div
+            class="doc-grid"
+            id="documentList"
+        ></div>
+
+        <!-- BACK -->
+
+        <a href="/" class="back-btn">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ================= YOUR FULL DATA HERE ================= */
+
+/* PASTE YOUR EXISTING DATA OBJECT HERE */
+
+const data = {
+    municipal: {
+
+        "Birth Certificate": {
+        process: "Apply at municipal office or online portal. Verification is done using hospital records.",
+        req: ["Hospital Birth Proof", "Parents ID Proof", "Address Proof"]
+        },
+
+        "Death Certificate": {
+        process: "Apply with hospital/doctor confirmation and municipal registration.",
+        req: ["Hospital Death Proof", "ID Proof of Applicant", "Address Proof"]
+        },
+
+        "Marriage Registration Certificate": {
+        process: "Submit marriage proof and witness documents at municipal office.",
+        req: ["Marriage Photos", "Wedding Invitation", "ID Proof of Couple", "Witness IDs"]
+        },
+
+        "Property Tax Receipt": {
+        process: "Pay property tax online or at municipal office.",
+        req: ["Property ID", "Owner ID Proof", "Previous Tax Receipt"]
+        },
+
+        "Property Mutation": {
+        process: "Apply after property transfer to update ownership records.",
+        req: ["Sale Deed", "Old Tax Receipt", "ID Proof", "Application Form"]
+        },
+
+        "Building Permission (Construction Plan Approval)": {
+        process: "Submit building plan for approval before construction.",
+        req: ["Architect Plan", "Land Ownership Proof", "Map Layout", "ID Proof"]
+        },
+
+        "Occupancy Certificate (OC)": {
+        process: "Issued after building completion and inspection.",
+        req: ["Completion Certificate", "Building Plan Approval", "Inspection Report"]
+        },
+
+        "Completion Certificate": {
+        process: "Issued after construction is fully completed.",
+        req: ["Building Approval Copy", "Engineer Certificate", "Inspection Report"]
+        },
+
+        "Water Connection Application": {
+        process: "Apply for municipal water connection with property details.",
+        req: ["Property Proof", "ID Proof", "Address Proof"]
+        },
+
+        "Sewerage Connection Approval": {
+        process: "Request sewer connection from municipal corporation.",
+        req: ["Property Documents", "ID Proof", "Site Plan"]
+        },
+
+        "Trade License": {
+        process: "Mandatory for running shops/business in city area.",
+        req: ["Shop Address Proof", "ID Proof", "Business Details"]
+        },
+
+        "Food Business License": {
+        process: "Required for restaurants and food vendors (FSSAI + municipal approval).",
+        req: ["Kitchen Setup Photos", "ID Proof", "Food Safety Certificate"]
+        },
+
+        "Advertisement Board Permission": {
+        process: "Approval required for hoardings and banners.",
+        req: ["Board Design", "Location Map", "Owner ID Proof"]
+        },
+
+        "Road Cutting Permission": {
+        process: "Permission to dig roads for construction or utilities.",
+        req: ["Work Purpose Letter", "Site Plan", "Contractor ID"]
+        },
+
+        "Fire Safety NOC": {
+        process: "Fire department inspection before approval.",
+        req: ["Building Plan", "Safety Equipment Details", "Inspection Request"]
+        }
+
+        },
+
+        tehsil: {
+
+        "Caste Certificate": {
+        process: "Apply at Tehsil office with local verification from revenue officer and village authority.",
+        req: ["School Record", "Caste Proof (if available)", "Affidavit", "ID Proof", "Residence Proof"]
+        },
+
+        "Income Certificate": {
+        process: "Issued after verification of family income from local authority records.",
+        req: ["Salary Slip / Income Proof", "Bank Statement", "ID Proof", "Application Form"]
+        },
+
+        "Domicile Certificate": {
+        process: "Confirms permanent residence in the state after verification.",
+        req: ["Ration Card", "Electricity Bill", "Aadhaar Card", "Residence Proof Documents"]
+        },
+
+        "Land Record (7/12 Extract)": {
+        process: "Issued by revenue department showing land ownership and details.",
+        req: ["Survey Number", "Owner ID Proof", "Application Form", "Land Details"]
+        },
+
+        "Mutation Entry": {
+        process: "Updates ownership after sale, inheritance or transfer of land.",
+        req: ["Sale Deed / Transfer Deed", "Old Land Records", "ID Proof", "Application Form"]
+        },
+
+        "Farmer Certificate": {
+        process: "Issued to confirm applicant is a registered farmer.",
+        req: ["Land Records", "Crop Details", "ID Proof", "Residence Proof"]
+        },
+
+        "Agriculture Land Verification": {
+        process: "Verification of agricultural land usage and ownership.",
+        req: ["7/12 Extract", "Survey Documents", "ID Proof"]
+        },
+
+        "Legal Heir Certificate": {
+        process: "Issued after death of land/property owner to identify legal heirs.",
+        req: ["Death Certificate", "Family Tree Proof", "ID Proof of Applicants"]
+        },
+
+        "Residence Proof Certificate": {
+        process: "Confirms residential status in a specific area.",
+        req: ["Electricity Bill", "Ration Card", "Aadhaar Card"]
+        },
+
+        "EWS Certificate": {
+        process: "Issued for Economically Weaker Section reservation benefits.",
+        req: ["Income Proof", "Asset Declaration", "ID Proof"]
+        },
+
+        "Non-Creamy Layer Certificate": {
+        process: "Required for OBC reservation eligibility.",
+        req: ["Income Proof", "Caste Certificate", "ID Proof", "Affidavit"]
+        },
+
+        "Kisan Credit Certificate": {
+        process: "Helps farmers get loans under government schemes.",
+        req: ["Land Records", "Bank Details", "Farmer ID Proof"]
+        },
+
+        "Land Ownership Verification": {
+        process: "Confirms legal ownership of land through revenue records.",
+        req: ["7/12 Extract", "Sale Deed", "ID Proof", "Survey Documents"]
+        }
+
+        },
+
+        gram: {
+
+        "Birth Certificate": {
+        process: "Issued at Gram Panchayat after verification from village records or hospital/ANM report.",
+        req: ["Hospital Birth Record / ANM Report", "Parents ID Proof", "Residence Proof"]
+        },
+
+        "Death Certificate": {
+        process: "Issued after confirmation from village authority and health records.",
+        req: ["Hospital Death Record", "ID Proof of Applicant", "Village Register Entry Proof"]
+        },
+
+        "Residence Certificate": {
+        process: "Confirms that a person is living in the village permanently.",
+        req: ["Ration Card", "Aadhaar Card", "Electricity Bill / House Proof"]
+        },
+
+        "NOC Certificate": {
+        process: "No Objection Certificate issued for local permissions (construction, migration etc.).",
+        req: ["Application Form", "ID Proof", "Purpose Letter"]
+        },
+
+        "Pension Form": {
+        process: "Used for applying old age/widow/disability pension schemes.",
+        req: ["Aadhaar Card", "Bank Passbook", "Age Proof", "Photo"]
+        },
+
+        "Marriage Certificate": {
+        process: "Issued after verification of marriage details in village records.",
+        req: ["Marriage Photos", "Witness IDs", "Application Form", "Aadhaar Cards"]
+        },
+
+        "Domicile Certificate": {
+        process: "Confirms permanent residence in state via Gram Panchayat verification.",
+        req: ["Ration Card", "Aadhaar Card", "Residence Proof Documents"]
+        },
+
+        "Income Certificate": {
+        process: "Issued after verifying family income through local authority records.",
+        req: ["Salary Proof / Self Declaration", "Bank Statement", "ID Proof"]
+        },
+
+        "Caste Certificate": {
+        process: "Issued after verification from village records and caste authority.",
+        req: ["School Record", "Caste Proof (if available)", "Affidavit", "ID Proof"]
+        },
+
+        "Ration Card Application": {
+        process: "Application for subsidized food grain card under government scheme.",
+        req: ["Aadhaar Card", "Family Details", "Income Proof", "Residence Proof"]
+        },
+
+        "Shop License": {
+        process: "Permission to run small shops in village area.",
+        req: ["Shop Location Proof", "ID Proof", "Application Form"]
+        },
+
+        "Water Tax Receipt": {
+        process: "Payment receipt for village water supply usage.",
+        req: ["House Number", "Previous Receipt (if any)", "ID Proof"]
+        },
+
+        "Property Holding Tax": {
+        process: "Tax on property/house under Gram Panchayat jurisdiction.",
+        req: ["Property Details", "Owner ID Proof", "House Tax Form"]
+        },
+
+        "Sanitation Certificate": {
+        process: "Issued after inspection of cleanliness and sanitation compliance.",
+        req: ["Inspection Report", "Application Form", "House Details"]
+        },
+
+        "Street Vendor License": {
+        process: "Permission for street vending in village markets.",
+        req: ["ID Proof", "Business Details", "Local Approval"]
+        },
+
+        "Electricity Connection Form": {
+        process: "Application for new electricity connection in rural area.",
+        req: ["House Proof", "ID Proof", "Load Requirement Form"]
+        },
+
+        "Voter ID Verification Support": {
+        process: "Assists in verification and correction of voter ID details.",
+        req: ["Aadhaar Card", "Existing Voter ID (if any)", "Residence Proof"]
+        }
+
+        },
+
+        court: {
+
+        "Affidavit Preparation": {
+        process: "Drafted on stamp paper and signed before notary or oath commissioner.",
+        req: ["Stamp Paper", "ID Proof", "Content Draft", "Passport Size Photo"]
+        },
+
+        "Notary Verification": {
+        process: "Documents are verified and stamped by a licensed notary public.",
+        req: ["Original Document", "Copy of Document", "ID Proof"]
+        },
+
+        "Name Change Affidavit": {
+        process: "Legal declaration of name change followed by publication in gazette.",
+        req: ["Old ID Proof", "New Name Proof", "Affidavit on Stamp Paper", "Passport Photo"]
+        },
+
+        "Property Dispute Case Filing": {
+        process: "Case is filed in civil court with property documents and legal representation.",
+        req: ["Property Papers", "Ownership Proof", "ID Proof", "Case Petition"]
+        },
+
+        "Divorce Petition Filing": {
+        process: "Filed in family court with legal grounds and supporting documents.",
+        req: ["Marriage Certificate", "ID Proof", "Address Proof", "Petition Draft"]
+        },
+
+        "Legal Notice Drafting": {
+        process: "Lawyer drafts notice to inform or warn another party legally.",
+        req: ["Case Details", "ID Proof", "Supporting Evidence"]
+        },
+
+        "Bail Application": {
+        process: "Submitted to court requesting release of accused under conditions.",
+        req: ["FIR Copy", "Arrest Memo", "ID Proof", "Case Details"]
+        },
+
+        "Power of Attorney (POA)": {
+        process: "Legal document authorizing another person to act on your behalf.",
+        req: ["ID Proof", "Property/Authority Details", "Witness Signatures", "Stamp Paper"]
+        },
+
+        "Court Fee Stamp Documents": {
+        process: "Payment of court fees using judicial stamp papers before filing case.",
+        req: ["Case Details", "Fee Calculation Slip", "Stamp Paper"]
+        },
+
+        "Case Status Copy": {
+        process: "Official copy of ongoing case status from court records.",
+        req: ["Case Number", "ID Proof", "Application Form"]
+        },
+
+        "Witness Statement Document": {
+        process: "Recorded statement of witness under legal oath in court.",
+        req: ["ID Proof", "Case Reference", "Written Statement"]
+        }
+
+        },
+
+        post: {
+
+        "Address Verification Certificate": {
+        process: "Postman visits address and verifies residence details officially.",
+        req: ["ID Proof (Aadhaar/PAN)", "Address Proof", "Application Form", "Passport Size Photo"]
+        },
+
+        "Speed Post Booking Receipt": {
+        process: "Used when sending urgent documents via India Post speed post service.",
+        req: ["Sender ID Proof", "Receiver Address", "Package Details"]
+        },
+
+        "Registered Post Receipt": {
+        process: "Proof of sending important documents with tracking facility.",
+        req: ["ID Proof", "Receiver Address", "Document/Parcel"]
+        },
+
+        "Parcel Booking Slip": {
+        process: "Issued when booking parcels for domestic/international delivery.",
+        req: ["ID Proof", "Parcel Details", "Receiver Address"]
+        },
+
+        "Aadhaar Delivery Status": {
+        process: "Tracking status of Aadhaar card delivery through India Post.",
+        req: ["Aadhaar Enrollment Number", "Registered Mobile Number"]
+        },
+
+        "Passport Dispatch Tracking": {
+        process: "Used to track passport delivery after police verification and approval.",
+        req: ["File Number", "Application Number", "DOB Details"]
+        },
+
+        "Money Order Form": {
+        process: "Service to send money through postal system.",
+        req: ["Sender ID Proof", "Receiver Details", "Amount Details"]
+        },
+
+        "India Post Savings Account Form": {
+        process: "Opening a savings account in post office banking system.",
+        req: ["Aadhaar Card", "PAN Card", "Address Proof", "Photos"]
+        },
+
+        "Postal Identity Verification": {
+        process: "Used for verifying identity through postal department.",
+        req: ["ID Proof", "Address Proof", "Application Form"]
+        },
+
+        "RTI Application Submission": {
+        process: "Submitting Right to Information application via post office.",
+        req: ["RTI Form", "Application Fee", "ID Proof"]
+        },
+
+        "Identity Verification Form": {
+        process: "Used for verifying identity for various government services.",
+        req: ["Aadhaar Card", "PAN Card", "Address Proof"]
+        }
+
+        }
+};
+
+/* ================= SHOW DOCUMENTS ================= */
+function showDocuments(){
+    const type=document.getElementById("officeType").value;
+    const list=document.getElementById("documentList");
+
+    list.innerHTML="";
+
+    if(!type) return;
+
+    Object.keys(data[type]).forEach(doc=>{
+
+        const wrapper=document.createElement("div");
+
+        const card=document.createElement("div");
+        card.className="doc-card";
+        card.innerHTML=doc;
+
+        const detail=document.createElement("div");
+        detail.className="detail-box";
+
+        card.onclick=()=>{
+
+            if(detail.style.display==="none" || detail.style.display===""){
+                detail.style.display="block";
+
+                detail.innerHTML=`
+                    <p><b>Process:</b> ${data[type][doc].process}</p>
+
+                    <p><b>Required Documents:</b></p>
+                    <ul>
+                        ${data[type][doc].req.map(r=>`<li>${r}</li>`).join("")}
+                    </ul>
+
+                    <button class="pdf-btn" onclick="downloadPDF('${type}','${doc}')">
+                        📄 Download PDF
+                    </button>
+                `;
+            } else {
+                detail.style.display="none";
+            }
+        };
+
+        wrapper.appendChild(card);
+        wrapper.appendChild(detail);
+        list.appendChild(wrapper);
+    });
+
+
+
+};
+
+/* ================= SHOW DOCUMENTS ================= */
+
+function showDocuments(){
+
+    const type =
+        document.getElementById("officeType").value;
+
+    const list =
+        document.getElementById("documentList");
+
+    list.innerHTML = "";
+
+    if(!type){
+
+        list.innerHTML = `
+            <div class="empty">
+
+                <i class="fas fa-folder-open"></i>
+
+                <h2>Select a department</h2>
+
+                <p>
+                    Choose a government department
+                    to view available document services.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    renderDocuments(type, "");
+}
+
+/* ================= SEARCH ================= */
+
+function searchDocuments(){
+
+    const type =
+        document.getElementById("officeType").value;
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    if(!type){
+
+        alert(
+            "Please select department first."
+        );
+
+        return;
+    }
+
+    renderDocuments(type, search);
+}
+
+/* ================= RENDER ================= */
+
+function renderDocuments(type, searchText){
+
+    const list =
+        document.getElementById("documentList");
+
+    list.innerHTML = "";
+
+    const docs = data[type];
+
+    let found = false;
+
+    Object.keys(docs).forEach(doc => {
+
+        if(
+            !doc
+            .toLowerCase()
+            .includes(searchText)
+        ){
+            return;
+        }
+
+        found = true;
+
+        const info = docs[doc];
+
+        const card =
+        document.createElement("div");
+
+        card.className = "doc-card";
+
+        card.innerHTML = `
+
+        <div class="doc-header"
+             onclick="toggleDetails(this)">
+
+            <div class="doc-title">
+
+                <div class="doc-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+
+                <div>
+
+                    <div class="doc-name">
+                        ${doc}
+                    </div>
+
+                    <div class="doc-dept">
+                        ${type.toUpperCase()} DEPARTMENT
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="expand">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+
+        </div>
+
+        <div class="doc-details">
+
+            <div class="section">
+
+                <h4>
+                    📌 Application Process
+                </h4>
+
+                <div class="process">
+                    ${info.process}
+                </div>
+
+            </div>
+
+            <div class="section">
+
+                <h4>
+                    📄 Required Documents
+                </h4>
+
+                <ul>
+
+                    ${info.req.map(r => `
+                        <li>${r}</li>
+                    `).join("")}
+
+                </ul>
+
+            </div>
+
+            <div class="btn-row">
+
+                <button
+                    class="btn pdf-btn"
+                    onclick="downloadPDF(
+                        '${type}',
+                        '${doc}'
+                    )"
+                >
+                    📄 Download PDF
+                </button>
+
+                <button
+                    class="btn copy-btn"
+                    onclick="copyInfo(
+                        '${doc}'
+                    )"
+                >
+                    📋 Copy Info
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+        list.appendChild(card);
+    });
+
+    if(!found){
+
+        list.innerHTML = `
+            <div class="empty">
+
+                <i class="fas fa-search"></i>
+
+                <h2>No document found</h2>
+
+                <p>
+                    Try searching another document.
+                </p>
+
+            </div>
+        `;
+    }
+}
+
+/* ================= TOGGLE ================= */
+
+function toggleDetails(element){
+
+    // CURRENT DETAIL
+    const currentDetail =
+        element.nextElementSibling;
+
+    const currentIcon =
+        element.querySelector(".expand i");
+
+    // ALL DETAILS
+    const allDetails =
+        document.querySelectorAll(".doc-details");
+
+    // ALL ICONS
+    const allIcons =
+        document.querySelectorAll(".expand i");
+
+    // CLOSE ALL OTHER DROPDOWNS
+    allDetails.forEach(detail => {
+
+        if(detail !== currentDetail){
+
+            detail.style.display = "none";
+        }
+    });
+
+    // RESET ALL ICONS
+    allIcons.forEach(icon => {
+
+        icon.className =
+            "fas fa-chevron-down";
+    });
+
+    // TOGGLE CURRENT
+    if(currentDetail.style.display === "block"){
+
+        currentDetail.style.display = "none";
+
+        currentIcon.className =
+            "fas fa-chevron-down";
+
+    } else {
+
+        currentDetail.style.display = "block";
+
+        currentIcon.className =
+            "fas fa-chevron-up";
+    }
+}
+
+/* ================= COPY INFO ================= */
+
+function copyInfo(text){
+
+    navigator.clipboard.writeText(text);
+
+    alert("Document name copied!");
+}
+
+/* ================= PDF ================= */
+
+function downloadPDF(type, doc){
+
+    const { jsPDF } = window.jspdf;
+
+    const pdf = new jsPDF();
+
+    const info = data[type][doc];
+
+    let y = 20;
+
+    pdf.setFontSize(20);
+
+    pdf.text(
+        "GovMate Document Services",
+        20,
+        y
+    );
+
+    y += 15;
+
+    pdf.setFontSize(15);
+
+    pdf.text(
+        "Document: " + doc,
+        20,
+        y
+    );
+
+    y += 15;
+
+    pdf.setFontSize(12);
+
+    pdf.text("Process:",20,y);
+
+    y += 8;
+
+    const process =
+        pdf.splitTextToSize(
+            info.process,
+            170
+        );
+
+    pdf.text(process,20,y);
+
+    y += process.length * 7 + 12;
+
+    pdf.text(
+        "Required Documents:",
+        20,
+        y
+    );
+
+    y += 10;
+
+    info.req.forEach((r,i)=>{
+
+        pdf.text(
+            `${i+1}. ${r}`,
+            25,
+            y
+        );
+
+        y += 8;
+    });
+
+    pdf.save(doc + ".pdf");
+}
+
+/* ================= INITIAL EMPTY ================= */
+
+document.getElementById(
+    "documentList"
+).innerHTML = `
+
+<div class="empty">
+
+    <i class="fas fa-folder-open"></i>
+
+    <h2>Search Government Documents</h2>
+
+    <p>
+        Select a department or search
+        for any document to begin.
+    </p>
+
+</div>
+
+`;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Segoe UI",sans-serif;
+    background:
+        url("/static/images/dashboard-bg.jpeg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    color:#1e293b;
+}
+
+/* ================================================= */
+/* NAVBAR */
+/* ================================================= */
+
+.navbar{
+
+    width:100%;
+
+    background:#175990;
+
+    padding:12px 28px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.12);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+}
+
+.logo-section{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+}
+
+.logo-section img{
+
+    width:42px;
+
+    height:42px;
+
+    object-fit:contain;
+}
+
+.logo-section h2{
+
+    color:white;
+
+    font-size:22px;
+
+    margin-bottom:2px;
+}
+
+.logo-section p{
+
+    color:#dbeafe;
+
+    font-size:12px;
+}
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    background:rgba(255,255,255,0.12);
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+
+    background:white;
+
+    color:#175990;
+}
+
+/* ================================================= */
+/* HERO SECTION */
+/* ================================================= */
+
+.hero{
+
+    background:#edf4fb;
+
+    padding:50px 20px;
+
+    text-align:center;
+}
+
+.hero h1{
+
+    font-size:42px;
+
+    color:#0f172a;
+
+    margin-bottom:18px;
+}
+
+.hero p{
+
+    max-width:820px;
+
+    margin:auto;
+
+    color:#475569;
+
+    font-size:17px;
+
+    line-height:1.8;
+}
+
+/* ================================================= */
+/* MAIN CONTAINER */
+/* ================================================= */
+
+.container{
+
+    max-width:1450px;
+
+    margin:auto;
+
+    padding:30px 20px;
+}
+
+/* ================================================= */
+/* SECTION TITLES */
+/* ================================================= */
+
+.section-title{
+
+    font-size:28px;
+
+    color:#0f172a;
+
+    margin-bottom:20px;
+
+    font-weight:700;
+}
+
+/* ================================================= */
+/* CARDS */
+/* ================================================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+
+    margin-bottom:30px;
+}
+
+.card{
+
+    padding:24px;
+
+    border-radius:18px;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    text-align:center;
+
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+}
+
+.total{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.pending{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+.working{
+    background:linear-gradient(135deg,#f6d365,#fda085);
+}
+
+.resolved{
+    background:linear-gradient(135deg,#43e97b,#38f9d7);
+}
+
+/* ================================================= */
+/* CHART */
+/* ================================================= */
+
+.chart-box{
+
+    width:320px;
+
+    margin:0 auto 35px auto;
+
+    background:white;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+}
+
+/* ================================================= */
+/* AI BOX */
+/* ================================================= */
+
+.ai-box{
+
+    background:white;
+
+    padding:18px 22px;
+
+    border-left:5px solid #2563eb;
+
+    border-radius:16px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+
+    margin-bottom:25px;
+
+    font-size:16px;
+
+    font-weight:600;
+}
+
+/* ================================================= */
+/* PRIORITY BOXES */
+/* ================================================= */
+
+.priority-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:18px;
+
+    margin-bottom:30px;
+}
+
+.priority-box{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.priority-box h3{
+
+    margin-bottom:14px;
+
+    font-size:18px;
+}
+
+.priority-box ul{
+
+    padding-left:20px;
+}
+
+.priority-box li{
+
+    margin-bottom:10px;
+
+    color:#475569;
+
+    line-height:1.5;
+}
+
+.high{
+    border-top:5px solid #ef4444;
+}
+
+.medium{
+    border-top:5px solid #f59e0b;
+}
+
+.low{
+    border-top:5px solid #10b981;
+}
+
+/* ================================================= */
+/* SEARCH */
+/* ================================================= */
+
+.search-box{
+
+    margin-bottom:25px;
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:white;
+
+    font-size:15px;
+
+    outline:none;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* ================================================= */
+/* MAP */
+/* ================================================= */
+
+#map{
+
+    height:430px;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    margin-bottom:35px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* ================================================= */
+/* TABLE WRAPPER */
+/* ================================================= */
+
+.table-wrapper{
+
+    overflow-x:auto;
+
+    margin-bottom:40px;
+}
+
+/* ================================================= */
+/* TABLE */
+/* ================================================= */
+
+#issueTable,
+#feedbackTable{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+#issueTable th,
+#feedbackTable th{
+
+    background:#f8fafc;
+
+    padding:14px;
+
+    font-size:14px;
+
+    color:#334155;
+
+    text-align:center;
+}
+
+#issueTable td,
+#feedbackTable td{
+
+    padding:13px;
+
+    font-size:14px;
+
+    border-bottom:1px solid #e5e7eb;
+
+    text-align:center;
+
+    vertical-align:middle;
+}
+
+#issueTable tr:hover,
+#feedbackTable tr:hover{
+
+    background:#f8fbff;
+}
+
+/* ================================================= */
+/* STATUS */
+/* ================================================= */
+
+.status-pending{
+    color:#ef4444;
+    font-weight:700;
+}
+
+.status-working{
+    color:#f59e0b;
+    font-weight:700;
+}
+
+.status-resolved{
+    color:#10b981;
+    font-weight:700;
+}
+
+/* ================================================= */
+/* BUTTONS */
+/* ================================================= */
+
+.action-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:7px;
+
+    flex-wrap:wrap;
+}
+
+.action-buttons a{
+
+    padding:7px 10px;
+
+    border-radius:8px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+.action-buttons a:hover{
+
+    transform:scale(1.05);
+}
+
+.pending-btn{
+    background:#ef4444;
+}
+
+.working-btn{
+    background:#f59e0b;
+}
+
+.resolved-btn{
+    background:#10b981;
+}
+
+.delete-btn{
+    background:#111827;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+/* ================================================= */
+/* VIEW BUTTON */
+/* ================================================= */
+
+.view-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:7px 12px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+.view-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:scale(1.05);
+}
+
+/* ====================================================== */
+/* ⭐ FEEDBACK SECTION */
+/* ====================================================== */
+
+.feedback-section{
+    margin-top:40px;
+}
+
+.feedback-title{
+    font-size:26px;
+    font-weight:700;
+    color:#0f172a;
+    margin-bottom:20px;
+}
+
+/* ====================================================== */
+/* ⭐ FEEDBACK STATS */
+/* ====================================================== */
+
+.feedback-stats{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.feedback-stat-card{
+    flex:1;
+    min-width:220px;
+    background:white;
+    padding:18px;
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.06);
+}
+
+.feedback-stat-card h3{
+    font-size:15px;
+    color:#64748b;
+    margin-bottom:8px;
+}
+
+.feedback-stat-card p{
+    font-size:28px;
+    font-weight:700;
+    color:#175990;
+}
+
+/* ====================================================== */
+/* ⭐ FEEDBACK TABLE */
+/* ====================================================== */
+
+.feedback-table-wrapper{
+    width:100%;
+    overflow-x:auto;
+    background:white;
+    border-radius:16px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+
+#feedbackTable{
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+
+#feedbackTable thead{
+    background:#175990;
+    color:white;
+}
+
+#feedbackTable th{
+    padding:16px 14px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+}
+
+#feedbackTable td{
+    padding:16px 14px;
+    font-size:14px;
+    color:#374151;
+    border-bottom:1px solid #eef2f7;
+    vertical-align:middle;
+    text-align:center;
+}
+
+#feedbackTable tbody tr:hover{
+    background:#f8fbff;
+}
+
+/* ====================================================== */
+/* ⭐ COLUMN ALIGNMENTS */
+/* ====================================================== */
+
+.feedback-user{
+    font-weight:600;
+    color:#111827;
+    min-width:150px;
+}
+
+.feedback-department{
+    color:#175990;
+    font-weight:600;
+    min-width:160px;
+}
+
+.feedback-message{
+    max-width:320px;
+    text-align:left !important;
+    line-height:1.6;
+    color:#4b5563;
+    word-break:break-word;
+}
+
+.feedback-rating{
+    min-width:120px;
+    font-size:16px;
+}
+
+.feedback-date{
+    min-width:130px;
+    color:#6b7280;
+}
+
+/* ====================================================== */
+/* ⭐ DELETE BUTTON */
+/* ====================================================== */
+
+.feedback-delete-btn{
+    background:#ef4444;
+    color:white;
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.3s;
+}
+
+.feedback-delete-btn:hover{
+    background:#dc2626;
+    transform:translateY(-1px);
+}
+
+
+/* ================================================= */
+/* MODAL */
+/* ================================================= */
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    z-index:9999;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,0.88);
+}
+
+.modal-content{
+
+    display:block;
+
+    margin:4% auto;
+
+    width:90%;
+
+    max-width:1200px;
+
+    max-height:90vh;
+
+    border-radius:16px;
+
+    object-fit:contain;
+}
+
+.close{
+
+    position:absolute;
+
+    top:20px;
+
+    right:35px;
+
+    color:white;
+
+    font-size:42px;
+
+    cursor:pointer;
+}
+
+/* ================================================= */
+/* RESPONSIVE */
+/* ================================================= */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        gap:15px;
+
+        justify-content:center;
+    }
+
+    .hero h1{
+
+        font-size:30px;
+    }
+
+    .hero p{
+
+        font-size:15px;
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+    }
+
+    .priority-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .chart-box{
+
+        width:100%;
+    }
+
+    #issueTable th,
+    #issueTable td,
+    #feedbackTable th,
+    #feedbackTable td{
+
+        font-size:12px;
+
+        padding:12px 10px;
+    }
+    .feedback-title{
+        font-size:22px;
+    }
+    .feedback-message{
+        max-width:240px;
+    }
+
+    .action-buttons{
+
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="navbar">
+
+    <div class="logo-section">
+
+        <img
+            src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+        >
+
+        <div>
+            <h2>GovMate Admin</h2>
+            <p>Smart Civic Management Portal</p>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#issueTable">
+            Issues
+        </a>
+
+        <a href="#feedbackTable">
+            Feedback
+        </a>
+
+        <a href="/admin/logout">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+<div class="hero">
+
+    <h1>
+        Smart Civic Admin Dashboard
+    </h1>
+
+    <p>
+        Monitor complaints, manage public issues,
+        track civic feedback and oversee smart
+        governance operations from one platform.
+    </p>
+
+</div>
+
+    <!-- STATS -->
+    <div class="cards">
+
+        <div class="card total">
+            📋 Total: {{ total }}
+        </div>
+
+        <div class="card pending">
+            🔴 Pending: {{ pending }}
+        </div>
+
+        <div class="card working">
+            🟠 Working: {{ working }}
+        </div>
+
+        <div class="card resolved">
+            🟢 Resolved: {{ resolved }}
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+    <div style="width:320px; margin:auto;">
+        <canvas id="statusChart"></canvas>
+    </div>
+
+    <!-- AI -->
+    <div class="ai-box">
+        🤖 Most reported issues from <b>{{ top_area }}</b>
+    </div>
+
+    <!-- PRIORITY -->
+    <div class="priority-grid">
+
+        <div class="priority-box high">
+            🔴 <b>High Priority</b>
+
+            <ul>
+                {% for i in high_priority %}
+                    <li>{{ i }}</li>
+                {% else %}
+                    <li>None</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="priority-box medium">
+            🟠 <b>Medium Priority</b>
+
+            <ul>
+                {% for i in medium_priority %}
+                    <li>{{ i }}</li>
+                {% else %}
+                    <li>None</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="priority-box low">
+            🟢 <b>Low Priority</b>
+
+            <ul>
+                {% for i in low_priority %}
+                    <li>{{ i }}</li>
+                {% else %}
+                    <li>None</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+    <input type="text" id="searchBox" placeholder="Search issues...">
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+    <!-- TABLE -->
+    <div style="overflow-x:auto;">
+
+    <table id="issueTable">
+
+        <thead>
+            <tr>
+                <th>Issue</th>
+                <th>Address</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for issue in issues %}
+
+        <tr>
+
+            <td>
+                <b>{{ issue.title }}</b>
+            </td>
+
+            <td>
+                {{ issue.address }}
+            </td>
+
+            <td>
+                {{ issue.department }}
+            </td>
+
+            <td>
+
+                {% if issue.status == "Pending" %}
+                    <span class="status-pending">🔴 Pending</span>
+
+                {% elif issue.status == "Working" %}
+                    <span class="status-working">🟠 Working</span>
+
+                {% else %}
+                    <span class="status-resolved">🟢 Resolved</span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- IMAGE -->
+
+            <td>
+
+                {% if issue.image %}
+
+                    <button
+                        class="view-btn"
+                        onclick="openImage('/media/{{ issue.image }}')">
+
+                        👁️ View
+
+                    </button>
+
+                {% else %}
+
+                    <span style="color:gray;">
+                        No Image
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- ACTIONS -->
+
+            <td>
+
+                <div class="action-buttons">
+
+                    <a class="pending-btn"
+                       href="/admin/update/{{ issue.id }}/Pending">
+
+                        Pending
+
+                    </a>
+
+                    <a class="working-btn"
+                       href="/admin/update/{{ issue.id }}/Working">
+
+                        Working
+
+                    </a>
+
+                    <a class="resolved-btn"
+                       href="/admin/update/{{ issue.id }}/Resolved">
+
+                        Resolved
+
+                    </a>
+
+                    <a class="delete-btn"
+                       href="/admin/delete/{{ issue.id }}">
+
+                        Delete
+
+                    </a>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    </div>
+    <!-- ====================================================== -->
+<!-- ⭐ FEEDBACK SECTION -->
+<!-- ====================================================== -->
+
+<div class="feedback-section">
+
+    <h2 class="feedback-title">
+        ⭐ Citizen Feedback
+    </h2>
+
+    <!-- STATS -->
+
+    <div class="feedback-stats">
+
+        <div class="feedback-stat-card">
+
+            <h3>Total Feedbacks</h3>
+
+            <p>{{ total_feedbacks }}</p>
+
+        </div>
+
+        <div class="feedback-stat-card">
+
+            <h3>Average Rating</h3>
+
+            <p>{{ avg_rating }}/5</p>
+
+        </div>
+
+    </div>
+    <div class="feedback-stats">
+
+        <div class="feedback-stat-card">
+            <h3>😊 Positive</h3>
+            <p>{{ positive_count }}</p>
+        </div>
+
+        <div class="feedback-stat-card">
+            <h3>😐 Neutral</h3>
+            <p>{{ neutral_count }}</p>
+        </div>
+
+        <div class="feedback-stat-card">
+            <h3>😡 Negative</h3>
+            <p>{{ negative_count }}</p>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="feedback-table-wrapper">
+
+        <table id="feedbackTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Citizen</th>
+
+                    <th>Department</th>
+
+                    <th>Feedback</th>
+
+                    <th>Rating</th>
+
+                    <th>Date</th>
+
+                    <th>Action</th>
+
+                    <th>Sentiment</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in feedbacks %}
+
+                <tr>
+
+                    <td class="feedback-user">
+                        {{ item.citizen_name }}
+                    </td>
+
+                    <td class="feedback-department">
+                        {{ item.department }}
+                    </td>
+
+                    <td class="feedback-message">
+                        {{ item.feedback }}
+                    </td>
+
+                    <td class="feedback-rating">
+
+                        {% for i in range(item.rating) %}
+                            ⭐
+                        {% endfor %}
+
+                    </td>
+                    <td>
+
+                        {% if item.sentiment == "Positive" %}
+                            😊 Positive
+
+                        {% elif item.sentiment == "Negative" %}
+                            😡 Negative
+
+                        {% else %}
+                            😐 Neutral
+                        {% endif %}
+
+                    </td>
+
+                    <td class="feedback-date">
+
+                        {{ item.created_at.strftime('%d %b %Y') }}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            class="feedback-delete-btn"
+                            href="/admin/delete-feedback/{{ item.id }}"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- 🖼️ IMAGE MODAL -->
+
+<div id="imageModal" class="modal">
+
+    <span class="close" onclick="closeImage()">
+        &times;
+    </span>
+
+    <img class="modal-content" id="modalImg">
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// 🖼️ OPEN IMAGE
+
+function openImage(src) {
+
+    document.getElementById("imageModal").style.display = "block";
+
+    document.getElementById("modalImg").src = src;
+}
+
+// ❌ CLOSE IMAGE
+
+function closeImage() {
+
+    document.getElementById("imageModal").style.display = "none";
+}
+
+// CLICK OUTSIDE CLOSE
+
+window.addEventListener("click", function(e) {
+
+    const modal = document.getElementById("imageModal");
+
+    if (e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+
+// 🗺️ MAP
+
+var map = L.map('map').setView([21.1458, 79.0882], 12);
+
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '© OpenStreetMap'
+    }
+).addTo(map);
+
+// DATA
+
+var issues = {{ issues_json|tojson }};
+
+// 🎨 COLOR
+
+function getColor(count) {
+
+    if (count > 5) return "red";
+
+    if (count > 2) return "orange";
+
+    return "green";
+}
+
+// 📍 AREA
+
+function getAreaKey(issue) {
+
+    if (!issue.address) {
+        return "unknown";
+    }
+
+    let addr = issue.address.toLowerCase();
+
+    const knownAreas = [
+        "dharampeth",
+        "sitabuldi",
+        "manish nagar",
+        "hingna",
+        "wardhaman nagar",
+        "sadar",
+        "nandanvan",
+        "pratap nagar",
+        "mihan",
+        "ajni",
+        "lakadganj",
+        "jaripatka",
+        "khamla",
+        "trimurti nagar",
+        "ravinagar",
+        "ramdaspeth",
+        "civil lines",
+        "gandhibagh",
+        "itwari",
+        "nari",
+        "bajaj nagar",
+        "wadi"
+    ];
+
+    for (let area of knownAreas) {
+
+        if (addr.includes(area)) {
+            return area;
+        }
+    }
+
+    return "other";
+}
+
+// 📊 GROUP
+
+function groupByArea(data) {
+
+    const groups = {};
+
+    data.forEach(issue => {
+
+        if (!issue.latitude || !issue.longitude) return;
+
+        const key = getAreaKey(issue);
+
+        if (!groups[key]) {
+
+            groups[key] = {
+
+                label: key.toUpperCase(),
+                lat: issue.latitude,
+                lng: issue.longitude,
+                count: 0,
+                issues: []
+
+            };
+        }
+
+        groups[key].count++;
+
+        groups[key].issues.push(issue);
+
+    });
+
+    return Object.values(groups);
+}
+
+// 🚀 DRAW
+
+const groups = groupByArea(issues);
+
+groups.forEach(g => {
+
+    const color = getColor(g.count);
+
+    L.circle([g.lat, g.lng], {
+
+        color: color,
+        fillColor: color,
+        fillOpacity: 0.4,
+        radius: 300 + (g.count * 120)
+
+    }).addTo(map);
+
+    let popupContent = `
+        <b>${g.label}</b><br>
+        Total Issues: ${g.count}<br><br>
+    `;
+
+    g.issues.forEach(issue => {
+
+        popupContent += `• ${issue.title}<br>`;
+
+    });
+
+    L.marker([g.lat, g.lng], {
+
+        icon: L.divIcon({
+
+            className: '',
+
+            html: `
+                <div style="
+                    background:white;
+                    padding:5px 10px;
+                    border-radius:10px;
+                    font-size:13px;
+                    font-weight:bold;
+                    box-shadow:0 0 5px rgba(0,0,0,0.3);
+                    white-space: nowrap;
+                ">
+                    ${g.label} (${g.count})
+                </div>
+            `,
+
+            iconSize: [100, 30]
+
+        })
+
+    }).addTo(map)
+
+    .bindPopup(popupContent);
+
+});
+
+// 📊 CHART
+
+new Chart(document.getElementById('statusChart'), {
+
+    type: 'pie',
+
+    data: {
+
+        labels: ['Pending', 'Working', 'Resolved'],
+
+        datasets: [{
+
+            data: [
+                {{ pending }},
+                {{ working }},
+                {{ resolved }}
+            ]
+
+        }]
+    }
+});
+
+// 🔎 SEARCH
+
+document.getElementById("searchBox")
+.addEventListener("input", function () {
+
+    let val = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#issueTable tbody tr");
+
+    rows.forEach((row) => {
+
+        row.style.display =
+            row.innerText.toLowerCase().includes(val)
+            ? ""
+            : "none";
+    });
+});
+
+</script>
+
+</body>
+</html>

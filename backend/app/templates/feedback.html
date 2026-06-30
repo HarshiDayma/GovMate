@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Citizen Feedback - GovMate</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:#f4f7fb;
+    min-height:100vh;
+    color:#1f2937;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    width:100%;
+    background:#175990;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 24px;
+    flex-wrap:wrap;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand img{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+}
+
+.brand-text h2{
+    font-size:25px;
+    margin:0;
+}
+
+.brand-text small{
+    color:#dbeafe;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    padding:40px 20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+/* ================= TITLE ================= */
+
+.page-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.page-title h1{
+    font-size:38px;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.page-title p{
+    color:#64748b;
+    line-height:1.7;
+}
+
+/* ================= FORM CARD ================= */
+
+.form-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* ================= INPUTS ================= */
+
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #d1d5db;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#175990;
+    box-shadow:0 0 0 3px rgba(23,89,144,0.1);
+}
+
+textarea{
+    min-height:130px;
+    resize:vertical;
+}
+
+/* ================= RATING ================= */
+
+.rating-box{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.rating-btn{
+    flex:1;
+    min-width:70px;
+    padding:12px;
+    border-radius:12px;
+    border:2px solid #dbeafe;
+    background:#f8fbff;
+    cursor:pointer;
+    text-align:center;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.rating-btn:hover{
+    background:#e8f1ff;
+}
+
+.rating-btn.active{
+    background:#175990;
+    color:white;
+    border-color:#175990;
+}
+
+/* ================= BUTTON ================= */
+
+.submit-btn{
+    width:100%;
+    background:#175990;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    background:#12466f;
+}
+
+/* ================= FEEDBACK LIST ================= */
+
+.feedback-list{
+    margin-top:40px;
+}
+
+.feedback-list h2{
+    margin-bottom:20px;
+    color:#0f172a;
+}
+
+.feedback-card{
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.06);
+    border-left:5px solid #175990;
+}
+
+.feedback-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.feedback-name{
+    font-size:18px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.feedback-dept{
+    color:#175990;
+    font-weight:600;
+}
+
+.feedback-rating{
+    margin-top:10px;
+    font-size:18px;
+}
+
+.feedback-message{
+    margin-top:14px;
+    color:#475569;
+    line-height:1.7;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    text-align:center;
+    color:#64748b;
+    padding:30px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .page-title h1{
+        font-size:30px;
+    }
+
+    .form-card{
+        padding:22px;
+    }
+
+    .topbar{
+        gap:15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+            <h2>GovMate</h2>
+            <small>Smart Civic Services Portal</small>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <div class="container">
+
+        <!-- TITLE -->
+
+        <div class="page-title">
+
+            <h1>⭐ Citizen Feedback Portal</h1>
+
+            <p>
+                Share your experience and help improve
+                public services and civic governance.
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-card">
+
+            <div class="input-group">
+
+                <label>Citizen Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Select Department</label>
+
+                <select id="department">
+
+                    <option value="">
+                        Choose Department
+                    </option>
+
+                    <option>
+                        Water Supply
+                    </option>
+
+                    <option>
+                        Electricity
+                    </option>
+
+                    <option>
+                        Sanitation
+                    </option>
+
+                    <option>
+                        Roads & Infrastructure
+                    </option>
+
+                    <option>
+                        Public Transport
+                    </option>
+
+                    <option>
+                        Municipal Corporation
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Rate Service</label>
+
+                <div class="rating-box">
+
+                    <div class="rating-btn" onclick="selectRating(1)">
+                        ⭐ 1
+                    </div>
+
+                    <div class="rating-btn" onclick="selectRating(2)">
+                        ⭐ 2
+                    </div>
+
+                    <div class="rating-btn" onclick="selectRating(3)">
+                        ⭐ 3
+                    </div>
+
+                    <div class="rating-btn" onclick="selectRating(4)">
+                        ⭐ 4
+                    </div>
+
+                    <div class="rating-btn" onclick="selectRating(5)">
+                        ⭐ 5
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Your Feedback</label>
+
+                <textarea
+                    id="message"
+                    placeholder="Write your feedback..."
+                ></textarea>
+
+            </div>
+
+            <button
+                class="submit-btn"
+                onclick="submitFeedback()"
+            >
+                Submit Feedback
+            </button>
+
+        </div>
+
+        <!-- FEEDBACK LIST -->
+
+        <div class="feedback-list">
+
+            <h2>📋 Recent Citizen Feedback</h2>
+
+            <div id="feedbackContainer">
+
+                <div class="empty">
+                    No feedback submitted yet.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let selectedRating = 0;
+
+// ================= SELECT RATING =================
+
+function selectRating(rating){
+
+    selectedRating = rating;
+
+    const buttons =
+        document.querySelectorAll(".rating-btn");
+
+    buttons.forEach(btn =>
+        btn.classList.remove("active")
+    );
+
+    buttons[rating - 1]
+        .classList.add("active");
+}
+
+// ================= SUBMIT FEEDBACK =================
+
+async function submitFeedback(){
+
+    const citizen_name =
+        document.getElementById("name")
+        .value.trim();
+
+    const department =
+        document.getElementById("department")
+        .value;
+
+    const feedback =
+        document.getElementById("message")
+        .value.trim();
+
+    if(
+        !citizen_name ||
+        !department ||
+        !feedback ||
+        selectedRating === 0
+    ){
+        alert("Please fill all details.");
+        return;
+    }
+
+    const data = {
+
+        citizen_name: citizen_name,
+
+        department: department,
+
+        feedback: feedback,
+
+        rating: selectedRating
+    };
+
+    try{
+
+        const response = await fetch(
+            "/feedback/submit",
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify(data)
+            }
+        );
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        // RESET FORM
+
+        document.getElementById("name").value = "";
+
+        document.getElementById("department").value = "";
+
+        document.getElementById("message").value = "";
+
+        selectedRating = 0;
+
+        document
+            .querySelectorAll(".rating-btn")
+            .forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+        // RELOAD FEEDBACK
+
+        loadFeedback();
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        alert("Something went wrong.");
+    }
+}
+
+// ================= LOAD FEEDBACK =================
+
+async function loadFeedback(){
+
+    const container =
+        document.getElementById("feedbackContainer");
+
+    try{
+
+        const response =
+            await fetch("/feedback/all");
+
+        const feedbacks =
+            await response.json();
+
+        if(feedbacks.length === 0){
+
+            container.innerHTML = `
+
+                <div class="empty">
+                    No feedback submitted yet.
+                </div>
+
+            `;
+
+            return;
+        }
+
+        container.innerHTML = "";
+
+        feedbacks.forEach(item => {
+
+            let stars = "";
+
+            for(let i = 0; i < item.rating; i++){
+                stars += "⭐";
+            }
+
+            container.innerHTML += `
+
+            <div class="feedback-card">
+
+                <div class="feedback-top">
+
+                    <div>
+
+                        <div class="feedback-name">
+                            ${item.citizen_name}
+                        </div>
+
+                        <div class="feedback-dept">
+                            ${item.department}
+                        </div>
+
+                    </div>
+
+                    <div class="feedback-rating">
+                        ${stars}
+                    </div>
+
+                </div>
+
+                <div class="feedback-message">
+                    ${item.feedback}
+                </div>
+
+            </div>
+
+            `;
+        });
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        container.innerHTML = `
+
+            <div class="empty">
+                Failed to load feedback.
+            </div>
+
+        `;
+    }
+}
+
+// ================= INITIAL LOAD =================
+
+loadFeedback();
+
+</script>
+
+</body>
+</html>

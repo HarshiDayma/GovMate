@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Track Issue Status - GovMate</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:#f4f7fb;
+    min-height:100vh;
+    color:#1f2937;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    width:100%;
+    background:#175990;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 28px;
+    flex-wrap:wrap;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand img{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+}
+
+.brand-text h2{
+    margin:0;
+    font-size:26px;
+    font-weight:700;
+}
+
+.brand-text small{
+    color:#dbeafe;
+    font-size:14px;
+}
+
+.nav-links{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    padding:10px 14px;
+    border-radius:10px;
+    transition:0.3s;
+    font-size:14px;
+}
+
+.nav-links a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
+
+/* ================= TRACK CARD ================= */
+
+.track-card{
+    width:100%;
+    max-width:620px;
+    background:white;
+    border-radius:24px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    position:relative;
+    overflow:hidden;
+}
+
+.track-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:linear-gradient(to right,#175990,#3b82f6);
+}
+
+.track-header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.track-header .icon{
+    width:80px;
+    height:80px;
+    background:#e8f1ff;
+    color:#175990;
+    margin:auto;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.track-header h1{
+    font-size:32px;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.track-header p{
+    color:#64748b;
+    line-height:1.6;
+}
+
+/* ================= INPUT ================= */
+
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+    color:#334155;
+}
+
+.search-box{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.search-box input{
+    flex:1;
+    min-width:200px;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid #d1d5db;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+.search-box input:focus{
+    border-color:#175990;
+    box-shadow:0 0 0 3px rgba(23,89,144,0.1);
+}
+
+.search-box button{
+    padding:15px 22px;
+    border:none;
+    border-radius:14px;
+    background:#175990;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    background:#12466f;
+}
+
+/* ================= RESULT ================= */
+
+.result-card{
+    margin-top:30px;
+    background:#f8fbff;
+    border-radius:18px;
+    padding:24px;
+    border:1px solid #dbeafe;
+}
+
+.result-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.result-title{
+    font-size:22px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.badge{
+    padding:8px 16px;
+    border-radius:50px;
+    color:white;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.pending{
+    background:#ef4444;
+}
+
+.working{
+    background:#f59e0b;
+}
+
+.resolved{
+    background:#10b981;
+}
+
+/* ================= INFO ================= */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-top:22px;
+}
+
+.info-box{
+    background:white;
+    padding:16px;
+    border-radius:14px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+.info-box span{
+    display:block;
+    color:#64748b;
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+.info-box strong{
+    color:#0f172a;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-section{
+    margin-top:25px;
+}
+
+.progress-label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-size:14px;
+    color:#475569;
+}
+
+.progress{
+    width:100%;
+    height:12px;
+    background:#dbeafe;
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    border-radius:50px;
+    transition:1s;
+    background:linear-gradient(to right,#175990,#3b82f6);
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline{
+    margin-top:30px;
+}
+
+.timeline h3{
+    margin-bottom:18px;
+    color:#0f172a;
+}
+
+.timeline-item{
+    display:flex;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.timeline-icon{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#175990;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.timeline-content{
+    background:white;
+    padding:14px;
+    border-radius:12px;
+    flex:1;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+.timeline-content h4{
+    margin-bottom:5px;
+    color:#0f172a;
+}
+
+.timeline-content p{
+    color:#64748b;
+    font-size:14px;
+}
+
+/* ================= ERROR ================= */
+
+.error{
+    margin-top:20px;
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:14px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .track-card{
+        padding:28px;
+    }
+
+    .track-header h1{
+        font-size:28px;
+    }
+
+    .search-box{
+        flex-direction:column;
+    }
+
+    .search-box button{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+            <h2>GovMate</h2>
+            <small>Smart Civic Services Portal</small>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/report">Report Issue</a>
+        <a href="/issues">Dashboard</a>
+        <a href="/feedback">Feedback</a>
+    </div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <div class="track-card">
+
+        <!-- HEADER -->
+
+        <div class="track-header">
+
+            <div class="icon">
+                <i class="fa-solid fa-magnifying-glass-location"></i>
+            </div>
+
+            <h1>Track Your Civic Issue</h1>
+
+            <p>
+                Enter your tracking ID to view the latest
+                complaint status and resolution progress.
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="input-group">
+
+            <label>Tracking ID</label>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="issueId"
+                    placeholder="Enter tracking ID"
+                >
+
+                <button onclick="checkStatus()">
+                    Check Status
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RESULT -->
+
+        <div id="result"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function checkStatus(){
+
+    const id =
+        document.getElementById("issueId")
+        .value.trim();
+
+    const result =
+        document.getElementById("result");
+
+    if(!id){
+
+        result.innerHTML = `
+            <div class="error">
+                ⚠️ Please enter a tracking ID.
+            </div>
+        `;
+
+        return;
+    }
+
+    try{
+
+        const res =
+            await fetch(`/api/issues/track/${id}`);
+
+        if(!res.ok){
+
+            result.innerHTML = `
+                <div class="error">
+                    ❌ Issue not found. Please check your tracking ID.
+                </div>
+            `;
+
+            return;
+        }
+
+        const data = await res.json();
+
+        let statusClass = "pending";
+        let progress = 30;
+        let statusText = "Complaint Submitted";
+
+        if(data.status === "Working"){
+
+            statusClass = "working";
+            progress = 65;
+            statusText = "Issue Under Process";
+        }
+
+        if(data.status === "Resolved"){
+
+            statusClass = "resolved";
+            progress = 100;
+            statusText = "Issue Resolved Successfully";
+        }
+
+        result.innerHTML = `
+
+        <div class="result-card">
+
+            <div class="result-top">
+
+                <div class="result-title">
+                    ${data.title}
+                </div>
+
+                <div class="badge ${statusClass}">
+                    ${data.status}
+                </div>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <span>Tracking ID</span>
+                    <strong>${id}</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Department</span>
+                    <strong>
+                        ${data.department || "Municipal Department"}
+                    </strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Current Status</span>
+                    <strong>${statusText}</strong>
+                </div>
+
+            </div>
+
+            <div class="progress-section">
+
+                <div class="progress-label">
+
+                    <span>Resolution Progress</span>
+
+                    <span>${progress}%</span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                    style="width:${progress}%"></div>
+
+                </div>
+
+            </div>
+
+            <div class="timeline">
+
+                <h3>📌 Issue Timeline</h3>
+
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                    </div>
+
+                    <div class="timeline-content">
+
+                        <h4>Issue Registered</h4>
+
+                        <p>
+                            Your complaint has been successfully submitted.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+
+                    <div class="timeline-content">
+
+                        <h4>Department Processing</h4>
+
+                        <p>
+                            Concerned authorities are reviewing the issue.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div class="timeline-content">
+
+                        <h4>Resolution</h4>
+
+                        <p>
+                            Final action and closure update will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        `;
+
+    }
+
+    catch(error){
+
+        result.innerHTML = `
+            <div class="error">
+                ❌ Unable to connect to server.
+            </div>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>

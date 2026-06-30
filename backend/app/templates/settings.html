@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - GovMate</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI", sans-serif;
+    background:#f4f7fb;
+    color:#1f2937;
+}
+
+.container{
+    max-width:850px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    margin-bottom:18px;
+}
+
+h2{
+    margin-bottom:15px;
+    color:#0f172a;
+}
+
+.setting{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.setting:last-child{
+    border-bottom:none;
+}
+
+.label{
+    font-weight:600;
+}
+
+small{
+    color:#64748b;
+    display:block;
+    margin-top:3px;
+}
+
+button{
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    background:#175990;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0f4c7a;
+}
+
+.danger{
+    background:#ef4444;
+}
+
+select, input{
+    padding:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ACCOUNT -->
+    <div class="card">
+
+        <h2>Account Settings</h2>
+
+        <div class="setting">
+            <div>
+                <div class="label">Update Password</div>
+                <small>Change your login password</small>
+            </div>
+            <button>Change</button>
+        </div>
+
+        <div class="setting">
+            <div>
+                <div class="label">Email Notifications</div>
+                <small>Get updates on your complaints</small>
+            </div>
+            <input type="checkbox" checked>
+        </div>
+
+    </div>
+
+    <!-- PREFERENCES -->
+    <div class="card">
+
+        <h2>Preferences</h2>
+
+        <div class="setting">
+            <div class="label">Language</div>
+            <select>
+                <option>English</option>
+                <option>Hindi</option>
+            </select>
+        </div>
+
+        <div class="setting">
+            <div class="label">Theme</div>
+            <select>
+                <option>Light</option>
+                <option>Dark</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- PRIVACY -->
+    <div class="card">
+
+        <h2>Privacy & Security</h2>
+
+        <div class="setting">
+            <div>
+                <div class="label">Profile Visibility</div>
+                <small>Who can see your profile</small>
+            </div>
+            <select>
+                <option>Public</option>
+                <option>Private</option>
+            </select>
+        </div>
+
+        <div class="setting">
+            <div>
+                <div class="label">Delete Account</div>
+                <small>Permanently remove your account</small>
+            </div>
+            <button class="danger">Delete</button>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

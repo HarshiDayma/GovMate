@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GovMate - Report Civic Issue</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:"Segoe UI", Arial, sans-serif;
+            background:#eef3f9;
+            color:#1e293b;
+        }
+
+        /* ================= TOPBAR ================= */
+
+        .topbar{
+            width:100%;
+            background:#175990;
+            color:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:16px 30px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.15);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .brand img{
+            width:65px;
+            height:65px;
+            object-fit:contain;
+        }
+
+        .brand-text h2{
+            margin:0;
+            font-size:26px;
+            font-weight:700;
+            color:white;
+        }
+
+        .brand-text small{
+            color:#dbeafe;
+            font-size:14px;
+        }
+
+        .top-actions{
+            display:flex;
+            gap:12px;
+        }
+
+        .top-actions button{
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            background:rgba(255,255,255,0.15);
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .top-actions button:hover{
+            background:rgba(255,255,255,0.25);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero{
+            background:linear-gradient(
+                135deg,
+                #175990,
+                #2563eb
+            );
+
+            color:white;
+            padding:55px 20px;
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:42px;
+            margin-bottom:14px;
+        }
+
+        .hero p{
+            max-width:800px;
+            margin:auto;
+            line-height:1.8;
+            font-size:17px;
+            color:#e2e8f0;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main-container{
+            max-width:1100px;
+            margin:40px auto;
+            padding:0 20px;
+        }
+
+        .form-wrapper{
+            display:grid;
+            grid-template-columns:1fr 350px;
+            gap:25px;
+        }
+
+        /* ================= FORM CARD ================= */
+
+        .form-card{
+            background:white;
+            border-radius:22px;
+            padding:35px;
+            box-shadow:0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .form-title{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            margin-bottom:30px;
+        }
+
+        .form-title i{
+            color:#175990;
+            font-size:28px;
+        }
+
+        .form-title h2{
+            font-size:28px;
+            color:#0f172a;
+        }
+
+        /* ================= INPUT GROUP ================= */
+
+        .input-group{
+            margin-bottom:22px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:600;
+            color:#334155;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:15px;
+            border-radius:12px;
+            border:1px solid #d1d5db;
+            font-size:15px;
+            outline:none;
+            transition:0.3s;
+            background:#fafcff;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+            border-color:#175990;
+            box-shadow:0 0 0 4px rgba(23,89,144,0.12);
+        }
+
+        textarea{
+            min-height:130px;
+            resize:vertical;
+        }
+
+        /* ================= IMAGE PREVIEW ================= */
+
+        .preview-box{
+            margin-top:15px;
+            text-align:center;
+        }
+
+        .preview{
+            width:100%;
+            max-height:280px;
+            object-fit:cover;
+            border-radius:15px;
+            display:none;
+            border:2px solid #dbeafe;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .submit-btn{
+            width:100%;
+            background:linear-gradient(
+                135deg,
+                #175990,
+                #2563eb
+            );
+
+            color:white;
+            border:none;
+            padding:16px;
+            border-radius:14px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:700;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .submit-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 20px rgba(37,99,235,0.25);
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .side-panel{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        .info-card{
+            background:white;
+            border-radius:20px;
+            padding:25px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .info-card h3{
+            margin-bottom:18px;
+            color:#0f172a;
+        }
+
+        .info-card ul{
+            list-style:none;
+        }
+
+        .info-card ul li{
+            margin-bottom:14px;
+            display:flex;
+            gap:10px;
+            line-height:1.6;
+            color:#475569;
+        }
+
+        .info-card i{
+            color:#175990;
+            margin-top:3px;
+        }
+
+        .stats{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:15px;
+        }
+
+        .stat-box{
+            background:#f8fbff;
+            border-radius:14px;
+            padding:18px;
+            text-align:center;
+            border:1px solid #dbeafe;
+        }
+
+        .stat-box h2{
+            color:#175990;
+            margin-bottom:6px;
+        }
+
+        .stat-box p{
+            font-size:13px;
+            color:#64748b;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer{
+            text-align:center;
+            padding:30px 20px;
+            color:#64748b;
+            font-size:14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:900px){
+
+            .form-wrapper{
+                grid-template-columns:1fr;
+            }
+
+            .hero h1{
+                font-size:34px;
+            }
+        }
+
+        @media(max-width:600px){
+
+            .topbar{
+                flex-direction:column;
+                align-items:flex-start;
+                gap:15px;
+            }
+
+            .hero h1{
+                font-size:28px;
+            }
+
+            .form-card{
+                padding:25px;
+            }
+
+            .brand img{
+                width:55px;
+                height:55px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+
+            <h2>GovMate</h2>
+
+            <small>
+                Smart Civic Services Portal
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="top-actions">
+
+        <button onclick="window.location.href='/'">
+            <i class="fa-solid fa-house"></i> Home
+        </button>
+
+        <button onclick="window.location.href='/issues'">
+            <i class="fa-solid fa-list"></i> Track Issues
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= HERO ================= -->
+
+<div class="hero">
+
+    <h1>🚧 Report Civic Issues</h1>
+
+    <p>
+        Help improve your city by reporting civic problems
+        like potholes, water leakage, garbage issues,
+        streetlight failures, sanitation concerns and more.
+    </p>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main-container">
+
+    <div class="form-wrapper">
+
+        <!-- ================= FORM ================= -->
+
+        <div class="form-card">
+
+            <div class="form-title">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <h2>Submit Complaint</h2>
+
+            </div>
+
+            <!-- TITLE -->
+
+            <div class="input-group">
+
+                <label>Issue Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter issue title"
+                >
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="input-group">
+
+                <label>Description</label>
+
+                <textarea
+                    id="description"
+                    placeholder="Describe the issue in detail..."
+                ></textarea>
+
+            </div>
+
+            <!-- ISSUE TYPE -->
+
+            <div class="input-group">
+
+                <label>Issue Type</label>
+
+                <select id="issue_type" onchange="handleIssueType()">
+
+                    <option value="">
+                        Select Issue Type
+                    </option>
+                     <optgroup label="Infrastructure">
+                        <option>Potholes</option>
+                        <option>Road Damage</option>
+                        <option>Broken Footpath</option>
+                        <option>Street Light Not Working</option>
+                        <option>Open Manhole</option>
+                        <option>Damaged Divider</option>
+                    </optgroup>
+
+                    <optgroup label="Sanitation & Waste">
+                        <option>Garbage Not Collected</option>
+                        <option>Drain Blockage</option>
+                        <option>Sewage Leakage</option>
+                        <option>Overflowing Dustbin</option>
+                        <option>Illegal Dumping</option>
+                    </optgroup>
+
+                    <optgroup label="Water Issues">
+                        <option>Water Leakage</option>
+                        <option>No Water Supply</option>
+                        <option>Contaminated Water</option>
+                        <option>Broken Pipeline</option>
+                    </optgroup>
+
+                    <optgroup label="Electricity">
+                        <option>Power Cut</option>
+                        <option>Loose Wires</option>
+                        <option>Electric Pole Damage</option>
+                        <option>Transformer Issue</option>
+                    </optgroup>
+
+                    <optgroup label="Traffic & Support">
+                        <option>Traffic Signal Not Working</option>
+                        <option>Illegal Parking</option>
+                        <option>Road Obstruction</option>
+                        <option>Accident-prone Area</option>
+                    </optgroup>
+
+                    <optgroup label="Environment">
+                        <option>Water Logging</option>
+                        <option>Flooding</option>
+                        <option>Tree Fallen</option>
+                        <option>Air Pollution</option>
+                        <option>Noise Pollution</option>
+                    </optgroup>
+
+                    <optgroup label="Public Safety">
+                        <option>Stray Animals</option>
+                        <option>Fire Hazard</option>
+                        <option>Unsafe Area</option>
+                        <option>Theft / Suspicious Activity</option>
+                    </optgroup>
+
+                    <optgroup label="Public Services">
+                        <option>Government Office Issue</option>
+                        <option>School/College Issue</option>
+                        <option>Hospital Issue</option>
+                    </optgroup>
+
+                    <optgroup label="Others">
+                        <option>Other</option>
+                    </optgroup>
+
+
+                </select>
+
+            </div>
+
+            <!-- CUSTOM ISSUE -->
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    id="custom_issue"
+                    placeholder="Enter custom issue"
+                    style="display:none;"
+                >
+
+            </div>
+
+            <!-- IMAGE -->
+
+            <div class="input-group">
+
+                <label>Upload Image</label>
+
+                <input
+                    type="file"
+                    id="image"
+                    accept="image/*"
+                    onchange="previewImage(event)"
+                >
+
+                <div class="preview-box">
+
+                    <img
+                        id="preview"
+                        class="preview"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- ADDRESS -->
+
+            <div class="input-group">
+
+                <label>Address / Location</label>
+
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="Enter issue location"
+                >
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+                class="submit-btn"
+                onclick="submitIssue()"
+            >
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit Issue
+
+            </button>
+
+        </div>
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <div class="side-panel">
+
+            <div class="info-card">
+
+                <h3>📌 Reporting Guidelines</h3>
+
+                <ul>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Provide accurate issue details.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-camera"></i>
+                        Upload a clear image if possible.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Mention correct address/location.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-clock"></i>
+                        Authorities will review shortly.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>📊 Civic Statistics</h3>
+
+                <div class="stats">
+
+                    <div class="stat-box">
+
+                        <h2>2.5K+</h2>
+
+                        <p>Issues Resolved</p>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h2>95%</h2>
+
+                        <p>Citizen Satisfaction</p>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h2>24x7</h2>
+
+                        <p>Support</p>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h2>18+</h2>
+
+                        <p>Departments</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    © 2026 GovMate | Smart Civic Services Platform
+
+</div>
+
+<script>
+
+// 🔙 BACK
+
+function goHome(){
+
+    window.location.href = "/";
+}
+
+// 🔄 CUSTOM ISSUE
+
+function handleIssueType(){
+
+    const type =
+        document.getElementById("issue_type").value;
+
+    const customInput =
+        document.getElementById("custom_issue");
+
+    if(type === "Other"){
+
+        customInput.style.display = "block";
+
+    }else{
+
+        customInput.style.display = "none";
+    }
+}
+
+// 🖼️ PREVIEW IMAGE
+
+function previewImage(event){
+
+    const file = event.target.files[0];
+
+    const preview =
+        document.getElementById("preview");
+
+    if(file){
+
+        preview.src =
+            URL.createObjectURL(file);
+
+        preview.style.display = "block";
+    }
+}
+
+// 📤 SUBMIT ISSUE
+
+async function submitIssue(){
+
+    const formData = new FormData();
+
+    const title =
+        document.getElementById("title").value;
+
+    const description =
+        document.getElementById("description").value;
+
+    const address =
+        document.getElementById("address").value;
+
+    const type =
+        document.getElementById("issue_type").value;
+
+    const custom =
+        document.getElementById("custom_issue").value;
+
+    if(
+        !title ||
+        !description ||
+        !address ||
+        !type
+    ){
+
+        alert("❌ Please fill all fields");
+
+        return;
+    }
+
+    let finalType = type;
+
+    if(type === "Other"){
+
+        if(!custom){
+
+            alert("❌ Enter custom issue type");
+
+            return;
+        }
+
+        finalType = custom;
+    }
+
+    formData.append("title", title);
+
+    formData.append("description", description);
+
+    formData.append("issue_type", finalType);
+
+    formData.append("address", address);
+
+    const file =
+        document.getElementById("image").files[0];
+
+    if(file){
+
+        formData.append("image", file);
+    }
+
+    try{
+
+        const response = await fetch("/api/issues/", {
+
+            method: "POST",
+
+            body: formData
+        });
+
+        const html = await response.text();
+
+        document.open();
+
+        document.write(html);
+
+        document.close();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert("❌ Server issue");
+    }
+}
+
+</script>
+
+</body>
+</html>

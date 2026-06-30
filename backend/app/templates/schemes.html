@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Government Schemes</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial;
+            background:linear-gradient(to right,#dfe9f3,#ffffff);
+            min-height:100vh;
+        }
+
+        /* ===== TOPBAR ===== */
+
+        .topbar{
+            width:100%;
+            background:#175990;
+            color:white;
+            display:flex;
+            align-items:center;
+            padding:14px 24px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        /* ===== BRAND ===== */
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:14px;
+        }
+
+        /* ===== LOGO ===== */
+
+        .brand img{
+            width:65px;
+            height:65px;
+            object-fit:contain;
+        }
+
+        /* ===== TEXT ===== */
+
+        .brand-text{
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .brand-text h2{
+            margin:0;
+            font-size:24px;
+            font-weight:700;
+            color:white;
+            line-height:1.1;
+        }
+
+        .brand-text small{
+            margin-top:4px;
+            font-size:15px;
+            color:#e5e7eb;
+        }
+
+        /* ===== MAIN SECTION ===== */
+
+        .main{
+            padding:35px 20px;
+        }
+
+        /* ===== CONTAINER ===== */
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+        }
+
+        /* ===== TITLE ===== */
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+            font-size:34px;
+        }
+
+        /* ===== SEARCH + FILTER ===== */
+
+        .top-bar{
+            display:flex;
+            gap:15px;
+            margin-bottom:30px;
+            flex-wrap:wrap;
+        }
+
+        /* ===== INPUTS ===== */
+
+        .search-box,
+        .category-filter{
+            padding:14px;
+            border-radius:12px;
+            border:1px solid #ccc;
+            font-size:15px;
+            background:white;
+            outline:none;
+        }
+
+        .search-box{
+            flex:1;
+            min-width:250px;
+        }
+
+        .category-filter{
+            width:280px;
+        }
+
+        /* ===== GRID ===== */
+
+        .scheme-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:22px;
+        }
+
+        /* ===== CARD ===== */
+
+        .scheme-card{
+            background:white;
+            border-radius:18px;
+            padding:22px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .scheme-card:hover{
+            transform:translateY(-5px);
+        }
+
+        /* ===== TITLE ===== */
+
+        .scheme-title{
+            font-size:21px;
+            font-weight:bold;
+            color:#2c3e50;
+            margin-bottom:12px;
+        }
+
+        /* ===== CATEGORY ===== */
+
+        .category{
+            display:inline-block;
+            background:#eef3ff;
+            color:#4a5fd4;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:13px;
+            margin-bottom:15px;
+            font-weight:bold;
+        }
+
+        /* ===== SECTION ===== */
+
+        .section-title{
+            margin-top:14px;
+            font-weight:bold;
+            color:#444;
+        }
+
+        /* ===== LIST ===== */
+
+        ul{
+            padding-left:20px;
+            margin-top:8px;
+        }
+
+        li{
+            margin-bottom:6px;
+            line-height:1.5;
+        }
+
+        /* ===== APPLY BOX ===== */
+
+        .apply-box{
+            background:#f5f7ff;
+            padding:12px;
+            border-radius:10px;
+            margin-top:12px;
+            line-height:1.6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media(max-width:768px){
+
+            .top-bar{
+                flex-direction:column;
+            }
+
+            .search-box,
+            .category-filter{
+                width:100%;
+            }
+
+            h1{
+                font-size:28px;
+            }
+
+            .brand img{
+                width:55px;
+                height:55px;
+            }
+
+            .brand-text h2{
+                font-size:20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+            <h2>GovMate</h2>
+            <small>Smart Civic Services Portal</small>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="container">
+
+        <h1>🏛️ Government Welfare Schemes</h1>
+
+    <!-- SEARCH + FILTER -->
+    <div class="top-bar">
+
+        <input 
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search scheme..."
+        >
+
+        <select id="categoryFilter" onchange="filterSchemes()">
+
+            <option value="All">All Categories</option>
+
+            <option value="Women Welfare">
+                Women Welfare
+            </option>
+
+            <option value="Girl Child Welfare">
+                Girl Child Welfare
+            </option>
+
+            <option value="Women Empowerment">
+                Women Empowerment
+            </option>
+
+            <option value="Women Safety">
+                Women Safety
+            </option>
+
+            <option value="Girls Education">
+                Girls Education
+            </option>
+
+            <option value="Healthcare">
+                Healthcare
+            </option>
+
+            <option value="Healthcare Support">
+                Healthcare Support
+            </option>
+
+            <option value="Healthcare Services">
+                Healthcare Services
+            </option>
+
+            <option value="Pregnancy & Mother Care">
+                Pregnancy & Mother Care
+            </option>
+
+            <option value="Nutrition & Health">
+                Nutrition & Health
+            </option>
+
+            <option value="Affordable Medicines">
+                Affordable Medicines
+            </option>
+
+            <option value="Child Healthcare">
+                Child Healthcare
+            </option>
+
+            <option value="Education">
+                Education
+            </option>
+
+            <option value="Education Scholarship">
+                Education Scholarship
+            </option>
+
+            <option value="Education Support">
+                Education Support
+            </option>
+
+            <option value="Education Development">
+                Education Development
+            </option>
+
+            <option value="Student Welfare">
+                Student Welfare
+            </option>
+
+            <option value="Student Scholarship">
+                Student Scholarship
+            </option>
+
+            <option value="Science Education">
+                Science Education
+            </option>
+
+            <option value="Skill Development">
+                Skill Development
+            </option>
+
+            <option value="Employment">
+                Employment
+            </option>
+
+            <option value="Employment Scheme">
+                Employment Scheme
+            </option>
+
+            <option value="Employment & Training">
+                Employment & Training
+            </option>
+
+            <option value="Rural Skill Development">
+                Rural Skill Development
+            </option>
+
+            <option value="Business & Startup">
+                Business & Startup
+            </option>
+
+            <option value="Small Business Loans">
+                Small Business Loans
+            </option>
+
+            <option value="Small Industries">
+                Small Industries
+            </option>
+
+            <option value="Women & SC/ST Entrepreneurship">
+                Women Entrepreneurship
+            </option>
+
+            <option value="Farmer Welfare">
+                Farmer Welfare
+            </option>
+
+            <option value="Maharashtra Farmer Welfare">
+                Maharashtra Farmer Welfare
+            </option>
+
+            <option value="Agriculture Support">
+                Agriculture Support
+            </option>
+
+            <option value="Organic Farming">
+                Organic Farming
+            </option>
+
+            <option value="Crop Insurance">
+                Crop Insurance
+            </option>
+
+            <option value="Animal Husbandry">
+                Animal Husbandry
+            </option>
+
+            <option value="Livestock Development">
+                Livestock Development
+            </option>
+
+            <option value="Agriculture Technology">
+                Agriculture Technology
+            </option>
+
+            <option value="Agriculture & Forestry">
+                Agriculture & Forestry
+            </option>
+
+            <option value="Housing Scheme">
+                Housing Scheme
+            </option>
+
+            <option value="Rural Housing">
+                Rural Housing
+            </option>
+
+            <option value="Urban Housing">
+                Urban Housing
+            </option>
+
+            <option value="Food Security">
+                Food Security
+            </option>
+
+            <option value="Banking & Financial Inclusion">
+                Banking & Financial Inclusion
+            </option>
+
+            <option value="Insurance Scheme">
+                Insurance Scheme
+            </option>
+
+            <option value="Life Insurance">
+                Life Insurance
+            </option>
+
+            <option value="Retirement & Pension">
+                Retirement & Pension
+            </option>
+
+            <option value="Senior Citizen Welfare">
+                Senior Citizen Welfare
+            </option>
+
+            <option value="Disability Support">
+                Disability Support
+            </option>
+
+            <option value="Labour Welfare">
+                Labour Welfare
+            </option>
+
+            <option value="Unorganized Workers Welfare">
+                Unorganized Workers Welfare
+            </option>
+
+            <option value="Workers Pension Scheme">
+                Workers Pension Scheme
+            </option>
+
+            <option value="Child Welfare">
+                Child Welfare
+            </option>
+
+            <option value="Child Development">
+                Child Development
+            </option>
+
+            <option value="Child Care">
+                Child Care
+            </option>
+
+            <option value="School Nutrition">
+                School Nutrition
+            </option>
+
+            <option value="Technology & Digital Services">
+                Technology & Digital Services
+            </option>
+
+            <option value="Digital Connectivity">
+                Digital Connectivity
+            </option>
+
+            <option value="Public Wi-Fi Services">
+                Public Wi-Fi Services
+            </option>
+
+            <option value="Public Transport">
+                Public Transport
+            </option>
+
+            <option value="Green Transport">
+                Green Transport
+            </option>
+
+            <option value="Urban Development">
+                Urban Development
+            </option>
+
+            <option value="Urban Infrastructure">
+                Urban Infrastructure
+            </option>
+
+            <option value="Water Supply">
+                Water Supply
+            </option>
+
+            <option value="Water Conservation">
+                Water Conservation
+            </option>
+
+            <option value="Environment">
+                Environment
+            </option>
+
+            <option value="Environment Protection">
+                Environment Protection
+            </option>
+
+            <option value="River Conservation">
+                River Conservation
+            </option>
+
+            <option value="Sanitation & Hygiene">
+                Sanitation & Hygiene
+            </option>
+
+            <option value="Maharashtra Schemes">
+                Maharashtra Schemes
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- SCHEMES -->
+    <div class="scheme-grid" id="schemeContainer"></div>
+
+</div>
+
+<script>
+
+// 📋 SCHEME DATA
+const schemes = [
+
+{
+    name: "👶 Sukanya Samriddhi Yojana",
+
+    category: "Girl Child Welfare",
+
+    eligibility:
+    "Parents or guardians of a girl child below 10 years.",
+
+    documents: [
+        "Birth Certificate",
+        "Aadhaar Card",
+        "Guardian ID Proof"
+    ],
+
+    benefits: [
+        "High interest savings",
+        "Tax benefits",
+        "Financial support for education and marriage"
+    ],
+
+    apply:
+    "Visit post office or authorized bank to open account.",
+
+    description:
+    "Sukanya Samriddhi Yojana encourages savings for the future education and marriage of girl children."
+},
+
+{
+    name: "🏥 Mahatma Jyotiba Phule Jan Arogya Yojana",
+
+    category: "Healthcare Support",
+
+    eligibility:
+    "Economically weaker families in Maharashtra.",
+
+    documents: [
+        "Aadhaar Card",
+        "Ration Card",
+        "Income Certificate"
+    ],
+
+    benefits: [
+        "Cashless treatment",
+        "Hospital coverage",
+        "Major surgery support"
+    ],
+
+    apply:
+    "Apply through empanelled hospitals.",
+
+    description:
+    "Provides healthcare and medical insurance benefits for low-income families."
+},
+
+{
+    name: "🌾 मुख्यमंत्री किसान सन्मान योजना",
+
+    category: "Maharashtra Farmer Welfare",
+
+    eligibility:
+    "Small and marginal farmers in Maharashtra.",
+
+    documents: [
+        "7/12 Land Record",
+        "Aadhaar Card",
+        "Bank Passbook"
+    ],
+
+    benefits: [
+        "Financial support",
+        "Agriculture assistance",
+        "Income support"
+    ],
+
+    apply:
+    "Apply through MahaDBT portal.",
+
+    description:
+    "Financial assistance scheme for farmers in Maharashtra."
+},
+{
+    name: "👩 Ladki Bahin Yojana",
+    category: "Women Welfare",
+    benefits: [
+        "Financial assistance for eligible women beneficiaries",
+        "Monthly direct benefit transfer support",
+        "Economic empowerment for women",
+        "Support for low-income families"
+    ],
+    apply:
+    "Eligible women can apply through the official state government portal, nearby Maha E-Seva Kendra, or municipal help centers. Applicants generally need Aadhaar Card, bank account details, domicile certificate, income certificate, and mobile number for verification.",
+    description:
+    "The Ladki Bahin Yojana is a women empowerment initiative launched to provide financial assistance and social security support to economically weaker women. The scheme aims to improve women's independence, support household needs, and enhance the financial stability of families. Beneficiaries receive direct financial aid into their bank accounts after successful verification and approval by government authorities."
+},
+
+{
+    name: "🏠 Pradhan Mantri Awas Yojana (PMAY)",
+    category: "Housing Scheme",
+    benefits: [
+        "Affordable housing support",
+        "Home loan subsidy",
+        "Financial assistance for house construction",
+        "Housing support for economically weaker sections"
+    ],
+    apply:
+    "Citizens can apply online through the PMAY official portal or through municipal corporations and approved housing authorities. Required documents generally include Aadhaar Card, income proof, address proof, and bank account details.",
+    description:
+    "Pradhan Mantri Awas Yojana is a national housing initiative aimed at providing affordable housing for economically weaker sections, low-income groups, and middle-income families. The scheme provides subsidies on housing loans and financial assistance for constructing or purchasing homes under government-approved housing projects."
+},
+
+{
+    name: "🎓 Scholarship Schemes",
+    category: "Education Support",
+    benefits: [
+        "Financial support for students",
+        "Tuition fee reimbursement",
+        "Scholarships for girls and reserved categories",
+        "Educational assistance for higher studies"
+    ],
+    apply:
+    "Students can apply through the National Scholarship Portal or state scholarship portals. Required documents include Aadhaar Card, income certificate, caste certificate (if applicable), educational mark sheets, and bank account details.",
+    description:
+    "Government scholarship schemes are designed to support students from economically weaker backgrounds and encourage access to quality education. These schemes provide financial aid for school education, college tuition fees, higher education, and professional courses."
+},
+
+{
+    name: "🚜 PM Kisan Samman Nidhi",
+    category: "Farmer Welfare",
+    benefits: [
+        "Direct financial support to farmers",
+        "Yearly financial assistance",
+        "Agricultural support for small farmers",
+        "Improved rural economic stability"
+    ],
+    apply:
+    "Farmers can apply through the PM-Kisan official portal, local agriculture offices, or Common Service Centers (CSC). Aadhaar Card, land ownership records, bank details, and mobile number are generally required.",
+    description:
+    "PM Kisan Samman Nidhi is a farmer welfare scheme that provides direct financial assistance to eligible farmers across India. The objective is to support farmers in purchasing agricultural inputs and improving financial stability in rural areas."
+},
+
+{
+    name: "🍚 Ration Card & Food Security Scheme",
+    category: "Food Security",
+    benefits: [
+        "Subsidized food grains",
+        "Affordable essential commodities",
+        "Food security for low-income families",
+        "Access to government welfare distribution"
+    ],
+    apply:
+    "Citizens can apply through the state food department portal, ration offices, or local municipal centers. Required documents include Aadhaar Card, address proof, income certificate, and family details.",
+    description:
+    "The Public Distribution System and ration card schemes help economically weaker families access essential food items such as rice, wheat, sugar, and kerosene at subsidized rates. The scheme ensures food security and nutritional support for eligible households."
+},
+
+{
+    name: "💼 Skill India Mission",
+    category: "Employment & Training",
+    benefits: [
+        "Free skill development training",
+        "Employment-oriented certification",
+        "Industry-relevant vocational courses",
+        "Career development opportunities"
+    ],
+    apply:
+    "Applicants can register through Skill India centers, PMKVY centers, or the Skill India online portal. Aadhaar Card, educational certificates, and mobile number are generally required.",
+    description:
+    "Skill India Mission focuses on providing vocational training and skill development programs for youth across different industries. The initiative helps improve employability, technical expertise, and career opportunities for students and job seekers."
+},
+
+{
+    name: "👶 Sukanya Samriddhi Yojana",
+    category: "Girl Child Welfare",
+    benefits: [
+        "Savings scheme for girl child",
+        "High interest savings account",
+        "Financial support for education and marriage",
+        "Tax benefits under government rules"
+    ],
+    apply:
+    "Parents or guardians can open an account at post offices or authorized banks. Required documents include birth certificate of the girl child, Aadhaar Card, and guardian identity proof.",
+    description:
+    "Sukanya Samriddhi Yojana is a savings scheme designed to encourage parents to save for the future education and marriage expenses of their girl child. The scheme provides attractive interest rates and long-term financial security benefits."
+},
+
+{
+    name: "🏥 Ayushman Bharat Yojana",
+    category: "Healthcare Scheme",
+    benefits: [
+        "Free health insurance coverage",
+        "Cashless treatment in empanelled hospitals",
+        "Coverage for serious illnesses",
+        "Healthcare support for low-income families"
+    ],
+    apply:
+    "Eligible citizens can verify and register through Ayushman Bharat centers, hospitals, or the official portal. Aadhaar Card and ration card are commonly required for eligibility verification.",
+    description:
+    "Ayushman Bharat Yojana is a national healthcare scheme providing financial protection for medical treatment and hospitalization. The scheme supports economically weaker families by offering free healthcare services and insurance coverage at approved hospitals."
+},
+{
+    name: "👵 Indira Gandhi National Old Age Pension Scheme",
+    category: "Senior Citizen Welfare",
+    benefits: [
+        "Monthly pension support for senior citizens",
+        "Financial assistance for elderly people",
+        "Social security for economically weaker seniors",
+        "Direct bank transfer benefits"
+    ],
+    apply:
+    "Eligible senior citizens can apply through Gram Panchayat offices, municipal welfare offices, or online government portals using Aadhaar Card, age proof, income certificate, and bank details.",
+    description:
+    "Indira Gandhi National Old Age Pension Scheme provides monthly financial assistance to senior citizens belonging to economically weaker sections to ensure social and economic security during old age."
+},
+
+{
+    name: "🧑‍🦽 दिव्यांग Pension Scheme",
+    category: "Disability Support",
+    benefits: [
+        "Monthly pension for disabled citizens",
+        "Financial support for medical and daily needs",
+        "Social welfare assistance",
+        "Improved quality of life"
+    ],
+    apply:
+    "Applicants can apply through Social Welfare Departments or local government offices using disability certificate, Aadhaar Card, income proof, and bank account details.",
+    description:
+    "Divyang Pension Scheme provides financial assistance and welfare support to differently-abled citizens for improving accessibility, healthcare, and livelihood opportunities."
+},
+
+{
+    name: "👩‍🌾 Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+    category: "Employment Scheme",
+    benefits: [
+        "Guaranteed employment in rural areas",
+        "Minimum wage support",
+        "Development of rural infrastructure",
+        "Financial stability for rural households"
+    ],
+    apply:
+    "Rural households can register through Gram Panchayat offices using Aadhaar Card, address proof, and bank account details.",
+    description:
+    "MGNREGA guarantees employment opportunities for rural citizens through public development projects while strengthening rural infrastructure and livelihoods."
+},
+
+{
+    name: "🏭 Startup India Scheme",
+    category: "Business & Startup",
+    benefits: [
+        "Support for startups and innovation",
+        "Tax exemptions for eligible startups",
+        "Easy business registration",
+        "Funding and mentorship opportunities"
+    ],
+    apply:
+    "Entrepreneurs can register through the Startup India portal using business registration documents, PAN Card, and Aadhaar details.",
+    description:
+    "Startup India Scheme promotes entrepreneurship and innovation by providing financial, legal, and technical support to startups and emerging businesses."
+},
+
+{
+    name: "💡 Stand Up India Scheme",
+    category: "Women & SC/ST Entrepreneurship",
+    benefits: [
+        "Business loans for women entrepreneurs",
+        "Support for SC/ST business owners",
+        "Encouragement for self-employment",
+        "Financial inclusion benefits"
+    ],
+    apply:
+    "Eligible applicants can apply through banks and financial institutions using Aadhaar Card, business proposal, caste certificate, and bank details.",
+    description:
+    "Stand Up India Scheme encourages entrepreneurship among women and SC/ST communities by providing financial support and easy business loans."
+},
+
+{
+    name: "🏦 Pradhan Mantri Jan Dhan Yojana",
+    category: "Banking & Financial Inclusion",
+    benefits: [
+        "Zero balance bank accounts",
+        "Access to banking services",
+        "Insurance and overdraft facilities",
+        "Direct benefit transfer support"
+    ],
+    apply:
+    "Citizens can open accounts at banks or banking camps using Aadhaar Card, voter ID, or any government-approved identity proof.",
+    description:
+    "Pradhan Mantri Jan Dhan Yojana promotes financial inclusion by providing affordable banking services to economically weaker citizens."
+},
+
+{
+    name: "🛡️ Pradhan Mantri Suraksha Bima Yojana",
+    category: "Insurance Scheme",
+    benefits: [
+        "Accidental insurance coverage",
+        "Low premium insurance plan",
+        "Financial protection for families",
+        "Easy annual renewal process"
+    ],
+    apply:
+    "Citizens can enroll through participating banks using Aadhaar-linked savings accounts.",
+    description:
+    "Pradhan Mantri Suraksha Bima Yojana offers affordable accidental insurance coverage for citizens to ensure financial security during emergencies."
+},
+
+{
+    name: "❤️ Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    category: "Life Insurance",
+    benefits: [
+        "Life insurance coverage",
+        "Affordable annual premium",
+        "Financial support to family members",
+        "Easy enrollment process"
+    ],
+    apply:
+    "Citizens can apply through banks using Aadhaar-linked savings accounts and consent forms.",
+    description:
+    "Pradhan Mantri Jeevan Jyoti Bima Yojana provides affordable life insurance coverage to support families during unexpected situations."
+},
+
+{
+    name: "👴 Atal Pension Yojana",
+    category: "Retirement & Pension",
+    benefits: [
+        "Guaranteed pension after retirement",
+        "Financial security for senior years",
+        "Government-supported pension scheme",
+        "Flexible contribution options"
+    ],
+    apply:
+    "Citizens can apply through banks or post offices using Aadhaar Card, savings account details, and mobile number.",
+    description:
+    "Atal Pension Yojana helps workers in the unorganized sector secure a stable pension after retirement through regular contributions."
+},
+
+{
+    name: "🏥 Jan Aushadhi Yojana",
+    category: "Affordable Medicines",
+    benefits: [
+        "Low-cost generic medicines",
+        "Affordable healthcare support",
+        "Availability of quality medicines",
+        "Reduced medical expenses"
+    ],
+    apply:
+    "Citizens can purchase medicines from Jan Aushadhi Kendras without complicated registration procedures.",
+    description:
+    "Jan Aushadhi Yojana provides affordable generic medicines to citizens to reduce healthcare expenses and improve access to treatment."
+},
+
+{
+    name: "🚺 Beti Bachao Beti Padhao",
+    category: "Girl Child Welfare",
+    benefits: [
+        "Awareness for girl child education",
+        "Support against gender discrimination",
+        "Encouragement for female education",
+        "Women empowerment initiatives"
+    ],
+    apply:
+    "Benefits are available through district welfare offices, schools, and women welfare departments.",
+    description:
+    "Beti Bachao Beti Padhao promotes education, protection, and empowerment of the girl child across India."
+},
+
+{
+    name: "🏠 प्रधानमंत्री उज्ज्वला योजना",
+    category: "Women Welfare & LPG Support",
+    benefits: [
+        "Free LPG gas connections",
+        "Reduced indoor pollution",
+        "Improved health for women",
+        "Safe cooking fuel support"
+    ],
+    apply:
+    "Eligible women can apply through LPG distributors using ration card, Aadhaar Card, and income proof.",
+    description:
+    "Pradhan Mantri Ujjwala Yojana provides LPG gas connections to economically weaker households to promote clean and safe cooking practices."
+},
+
+{
+    name: "🚽 Swachh Bharat Mission",
+    category: "Sanitation & Hygiene",
+    benefits: [
+        "Improved sanitation facilities",
+        "Toilet construction support",
+        "Cleanliness awareness",
+        "Better waste management systems"
+    ],
+    apply:
+    "Citizens can apply through municipal offices or Gram Panchayat offices using address proof and identity documents.",
+    description:
+    "Swachh Bharat Mission promotes cleanliness, hygiene, and sanitation infrastructure development across urban and rural areas."
+},
+
+{
+    name: "🌾 Soil Health Card Scheme",
+    category: "Agriculture Support",
+    benefits: [
+        "Soil quality analysis",
+        "Improved crop productivity",
+        "Fertilizer usage guidance",
+        "Better agricultural planning"
+    ],
+    apply:
+    "Farmers can apply through agriculture departments and Krishi centers using land records and Aadhaar Card.",
+    description:
+    "Soil Health Card Scheme helps farmers improve agricultural productivity by providing scientific soil analysis and recommendations."
+},
+
+{
+    name: "🚜 Kisan Credit Card (KCC)",
+    category: "Farmer Financial Support",
+    benefits: [
+        "Easy agricultural loans",
+        "Low-interest credit support",
+        "Financial assistance for farming",
+        "Flexible repayment options"
+    ],
+    apply:
+    "Farmers can apply through banks using Aadhaar Card, land records, and bank account details.",
+    description:
+    "Kisan Credit Card Scheme provides farmers with affordable credit facilities for agricultural and allied activities."
+},
+
+{
+    name: "📚 Free Bicycle Scheme for Students",
+    category: "Student Welfare",
+    benefits: [
+        "Free bicycles for students",
+        "Encouragement for education",
+        "Reduced transportation difficulties",
+        "Support for rural students"
+    ],
+    apply:
+    "Eligible students can apply through schools and education departments using school identity documents.",
+    description:
+    "Free Bicycle Scheme supports students, especially in rural areas, by providing bicycles to improve school accessibility."
+},
+
+{
+    name: "💻 Digital India Mission",
+    category: "Technology & Digital Services",
+    benefits: [
+        "Digital literacy training",
+        "Access to online services",
+        "Improved digital infrastructure",
+        "Technology awareness programs"
+    ],
+    apply:
+    "Citizens can participate through Digital India centers, online portals, and government training programs.",
+    description:
+    "Digital India Mission aims to improve digital infrastructure, internet access, and digital literacy across the country."
+},
+
+{
+    name: "🏡 PM SVANidhi Yojana",
+    category: "Street Vendor Support",
+    benefits: [
+        "Working capital loans",
+        "Support for street vendors",
+        "Digital payment incentives",
+        "Financial stability for small businesses"
+    ],
+    apply:
+    "Street vendors can apply through banks or municipal offices using vendor ID, Aadhaar Card, and bank details.",
+    description:
+    "PM SVANidhi Yojana supports street vendors with affordable loans and financial assistance to restart and expand their businesses."
+},
+
+{
+    name: "👩‍🍳 Annapurna Yojana",
+    category: "Food Security",
+    benefits: [
+        "Free food grains for senior citizens",
+        "Support for economically weaker elders",
+        "Improved nutrition assistance",
+        "Social welfare benefits"
+    ],
+    apply:
+    "Eligible senior citizens can apply through ration offices and social welfare departments using Aadhaar Card and income proof.",
+    description:
+    "Annapurna Yojana provides food security and nutritional assistance to senior citizens who are not covered under pension schemes."
+},
+
+{
+    name: "🧵 Mudra Loan Yojana",
+    category: "Small Business Loans",
+    benefits: [
+        "Collateral-free loans",
+        "Support for small businesses",
+        "Financial aid for startups",
+        "Entrepreneurship promotion"
+    ],
+    apply:
+    "Applicants can apply through banks and NBFCs using Aadhaar Card, PAN Card, and business documents.",
+    description:
+    "Mudra Loan Yojana provides easy financial support to small entrepreneurs and self-employed individuals."
+},
+
+{
+    name: "⚕️ National Health Mission (NHM)",
+    category: "Healthcare Services",
+    benefits: [
+        "Improved public healthcare services",
+        "Maternal and child healthcare",
+        "Disease prevention programs",
+        "Better rural healthcare access"
+    ],
+    apply:
+    "Benefits are available through government hospitals and health centers.",
+    description:
+    "National Health Mission strengthens healthcare infrastructure and improves medical services across rural and urban India."
+},
+
+{
+    name: "🏫 Mid-Day Meal Scheme",
+    category: "School Nutrition",
+    benefits: [
+        "Free nutritious meals for students",
+        "Improved school attendance",
+        "Better child nutrition",
+        "Support for primary education"
+    ],
+    apply:
+    "Students enrolled in government schools automatically receive benefits through school administration.",
+    description:
+    "Mid-Day Meal Scheme improves child nutrition and encourages school attendance by providing free meals to students."
+},
+
+{
+    name: "📖 Right to Education (RTE)",
+    category: "Education Rights",
+    benefits: [
+        "Free education for children",
+        "Equal educational opportunities",
+        "Support for economically weaker students",
+        "Mandatory school admissions"
+    ],
+    apply:
+    "Parents can apply through schools or education department portals using child identity documents and income proof.",
+    description:
+    "Right to Education ensures free and compulsory education for children aged 6 to 14 years."
+},
+
+{
+    name: "👷 प्रधानमंत्री श्रम योगी मानधन",
+    category: "Workers Pension Scheme",
+    benefits: [
+        "Monthly pension for workers",
+        "Financial security after retirement",
+        "Support for unorganized sector workers",
+        "Government-backed pension scheme"
+    ],
+    apply:
+    "Workers can register through CSC centers using Aadhaar Card, savings account details, and mobile number.",
+    description:
+    "Pradhan Mantri Shram Yogi Maandhan provides pension benefits to workers in the unorganized sector."
+},
+
+{
+    name: "🏘️ Smart Cities Mission",
+    category: "Urban Development",
+    benefits: [
+        "Improved urban infrastructure",
+        "Smart transportation systems",
+        "Digital governance facilities",
+        "Better quality of urban life"
+    ],
+    apply:
+    "Benefits are implemented through municipal corporations and urban development projects.",
+    description:
+    "Smart Cities Mission focuses on sustainable urban development and modern infrastructure for better city living."
+},
+
+{
+    name: "🌱 National Clean Air Programme",
+    category: "Environment Protection",
+    benefits: [
+        "Reduction in air pollution",
+        "Environmental monitoring systems",
+        "Public awareness initiatives",
+        "Improved air quality management"
+    ],
+    apply:
+    "Implemented through pollution control boards and environmental departments.",
+    description:
+    "National Clean Air Programme aims to reduce air pollution levels and improve environmental quality in cities."
+},
+
+{
+    name: "🚇 Metro Rail Subsidy & Urban Transport Support",
+    category: "Public Transport",
+    benefits: [
+        "Affordable public transportation",
+        "Improved urban connectivity",
+        "Reduced traffic congestion",
+        "Eco-friendly transportation support"
+    ],
+    apply:
+    "Benefits are available through government-supported metro and transport systems.",
+    description:
+    "Urban Transport Support schemes improve public transport infrastructure and accessibility in cities."
+},
+
+{
+    name: "🧒 Bal Sangopan Yojana",
+    category: "Child Welfare",
+    benefits: [
+        "Financial support for orphaned children",
+        "Education assistance",
+        "Healthcare and nutrition support",
+        "Child protection services"
+    ],
+    apply:
+    "Guardians can apply through Child Welfare Committees and social welfare offices using child documents and identity proof.",
+    description:
+    "Bal Sangopan Yojana provides care, protection, and financial support for vulnerable and orphaned children."
+},
+
+{
+    name: "👩‍⚕️ मातृत्व वंदना योजना",
+    category: "Pregnancy & Mother Care",
+    benefits: [
+        "Financial assistance for pregnant women",
+        "Support for maternal healthcare",
+        "Nutrition assistance",
+        "Encouragement for institutional delivery"
+    ],
+    apply:
+    "Pregnant women can apply through Anganwadi centers or health departments using Aadhaar Card and pregnancy documents.",
+    description:
+    "Pradhan Mantri Matru Vandana Yojana supports pregnant and lactating mothers through financial and healthcare assistance."
+},
+
+{
+    name: "📲 e-Shram Card Scheme",
+    category: "Unorganized Workers Welfare",
+    benefits: [
+        "National database for workers",
+        "Access to government welfare schemes",
+        "Accidental insurance benefits",
+        "Social security support"
+    ],
+    apply:
+    "Workers can register through CSC centers or online e-Shram portal using Aadhaar Card and mobile number.",
+    description:
+    "e-Shram Card Scheme provides identification and welfare support to workers in the unorganized sector."
+},
+{
+    name: "🌾 प्रधानमंत्री फसल बीमा योजना (PMFBY)",
+    category: "Crop Insurance",
+    benefits: [
+        "Insurance coverage for crop loss",
+        "Financial protection during natural disasters",
+        "Support against droughts and floods",
+        "Affordable premium rates for farmers"
+    ],
+    apply:
+    "Farmers can apply through banks, agriculture offices, or official crop insurance portals using Aadhaar Card, land records, and bank account details.",
+    description:
+    "Pradhan Mantri Fasal Bima Yojana protects farmers against crop losses caused by natural calamities, pests, and diseases."
+},
+
+{
+    name: "🐄 Rashtriya Gokul Mission",
+    category: "Animal Husbandry",
+    benefits: [
+        "Improvement of cattle breeds",
+        "Support for dairy farmers",
+        "Increased milk production",
+        "Livestock development assistance"
+    ],
+    apply:
+    "Farmers can apply through veterinary departments and animal husbandry offices using identity proof and livestock details.",
+    description:
+    "Rashtriya Gokul Mission promotes cattle breeding, dairy farming, and livestock development in rural areas."
+},
+
+{
+    name: "🏡 प्रधानमंत्री ग्रामीण आवास योजना",
+    category: "Rural Housing",
+    benefits: [
+        "Affordable houses for rural families",
+        "Financial support for construction",
+        "Improved living conditions",
+        "Basic amenities support"
+    ],
+    apply:
+    "Eligible rural families can apply through Gram Panchayat offices using Aadhaar Card, ration card, and income proof.",
+    description:
+    "Pradhan Mantri Gramin Awas Yojana provides housing assistance to economically weaker rural households."
+},
+
+{
+    name: "👩 Self Help Group (SHG) Scheme",
+    category: "Women Empowerment",
+    benefits: [
+        "Financial support for women groups",
+        "Small business opportunities",
+        "Skill development assistance",
+        "Microfinance support"
+    ],
+    apply:
+    "Women can form groups and register through rural development offices or banks using identity documents.",
+    description:
+    "Self Help Group Scheme encourages women empowerment through savings, entrepreneurship, and community support."
+},
+
+{
+    name: "🧑‍💻 Skill India Mission",
+    category: "Skill Development",
+    benefits: [
+        "Free skill development training",
+        "Employment-oriented courses",
+        "Certification programs",
+        "Improved job opportunities"
+    ],
+    apply:
+    "Youth can enroll through Skill India centers and official training portals using Aadhaar Card and educational documents.",
+    description:
+    "Skill India Mission provides vocational training and skill development programs to improve employment opportunities."
+},
+
+{
+    name: "🏭 MSME Support Scheme",
+    category: "Small Industries",
+    benefits: [
+        "Financial assistance for MSMEs",
+        "Business development support",
+        "Subsidies and loan benefits",
+        "Technology and marketing assistance"
+    ],
+    apply:
+    "Business owners can apply through MSME portals or district industry centers using business registration documents.",
+    description:
+    "MSME schemes support small and medium enterprises through financial aid, subsidies, and business development initiatives."
+},
+
+{
+    name: "🚜 Paramparagat Krishi Vikas Yojana",
+    category: "Organic Farming",
+    benefits: [
+        "Promotion of organic farming",
+        "Reduced farming costs",
+        "Improved soil health",
+        "Support for organic certification"
+    ],
+    apply:
+    "Farmers can apply through agriculture departments and Krishi Vigyan Kendras using land documents and Aadhaar Card.",
+    description:
+    "Paramparagat Krishi Vikas Yojana promotes organic farming practices and sustainable agriculture."
+},
+
+{
+    name: "🌧️ Jal Jeevan Mission",
+    category: "Water Supply",
+    benefits: [
+        "Tap water connections for households",
+        "Safe drinking water supply",
+        "Improved sanitation",
+        "Better rural water infrastructure"
+    ],
+    apply:
+    "Benefits are implemented through local water departments and Gram Panchayat authorities.",
+    description:
+    "Jal Jeevan Mission aims to provide safe and adequate drinking water through household tap connections."
+},
+
+{
+    name: "🏫 Samagra Shiksha Abhiyan",
+    category: "Education Development",
+    benefits: [
+        "Improved school infrastructure",
+        "Teacher training support",
+        "Digital education initiatives",
+        "Inclusive education programs"
+    ],
+    apply:
+    "Benefits are provided through government schools and education departments.",
+    description:
+    "Samagra Shiksha Abhiyan strengthens school education systems from primary to higher secondary levels."
+},
+
+{
+    name: "🚺 One Stop Center Scheme",
+    category: "Women Safety",
+    benefits: [
+        "Support for women facing violence",
+        "Legal and medical assistance",
+        "Psychological counseling services",
+        "Emergency shelter support"
+    ],
+    apply:
+    "Women can approach One Stop Centers directly or contact women helplines for assistance.",
+    description:
+    "One Stop Center Scheme provides integrated support and protection services for women affected by violence."
+},
+
+{
+    name: "👶 Integrated Child Development Services (ICDS)",
+    category: "Child Development",
+    benefits: [
+        "Nutrition support for children",
+        "Health checkups",
+        "Pre-school education",
+        "Support for pregnant women"
+    ],
+    apply:
+    "Benefits are available through Anganwadi centers and local health departments.",
+    description:
+    "ICDS improves child nutrition, healthcare, and early childhood education services."
+},
+
+{
+    name: "🩺 National Tuberculosis Elimination Programme",
+    category: "Healthcare",
+    benefits: [
+        "Free TB diagnosis and treatment",
+        "Medicine support",
+        "Health monitoring services",
+        "Awareness and prevention programs"
+    ],
+    apply:
+    "Patients can visit government hospitals or health centers for free diagnosis and treatment services.",
+    description:
+    "This programme aims to eliminate tuberculosis through free treatment, awareness, and healthcare support."
+},
+
+{
+    name: "🌳 Green India Mission",
+    category: "Environment",
+    benefits: [
+        "Afforestation programs",
+        "Environmental conservation",
+        "Climate change management",
+        "Improved green cover"
+    ],
+    apply:
+    "Citizens and organizations can participate through forest departments and environmental initiatives.",
+    description:
+    "Green India Mission focuses on increasing forest cover and protecting the environment."
+},
+
+{
+    name: "🏠 Affordable Rental Housing Complexes Scheme",
+    category: "Urban Housing",
+    benefits: [
+        "Affordable rental homes",
+        "Housing support for migrant workers",
+        "Urban accommodation facilities",
+        "Improved living conditions"
+    ],
+    apply:
+    "Eligible workers can apply through local housing authorities and government housing portals.",
+    description:
+    "This scheme provides affordable rental housing facilities for urban poor and migrant workers."
+},
+
+{
+    name: "👨‍🎓 National Means-cum-Merit Scholarship Scheme",
+    category: "Student Scholarship",
+    benefits: [
+        "Scholarship support for students",
+        "Encouragement for higher education",
+        "Financial assistance for studies",
+        "Reduced dropout rates"
+    ],
+    apply:
+    "Students can apply through schools or scholarship portals using academic documents and income certificates.",
+    description:
+    "The scholarship scheme supports meritorious students from economically weaker backgrounds."
+},
+
+{
+    name: "🧓 Senior Citizen Savings Scheme",
+    category: "Senior Citizen Welfare",
+    benefits: [
+        "High-interest savings scheme",
+        "Safe investment option",
+        "Regular income after retirement",
+        "Government-backed financial security"
+    ],
+    apply:
+    "Senior citizens can open accounts through post offices and authorized banks using age proof and Aadhaar Card.",
+    description:
+    "Senior Citizen Savings Scheme provides financial security and stable returns for retired citizens."
+},
+
+{
+    name: "🚴 National Electric Mobility Mission",
+    category: "Green Transport",
+    benefits: [
+        "Promotion of electric vehicles",
+        "Reduced fuel expenses",
+        "Lower environmental pollution",
+        "Support for EV infrastructure"
+    ],
+    apply:
+    "Benefits are available through approved EV dealers and government subsidy programs.",
+    description:
+    "National Electric Mobility Mission promotes eco-friendly transportation through electric vehicle adoption."
+},
+
+{
+    name: "📡 BharatNet Project",
+    category: "Digital Connectivity",
+    benefits: [
+        "High-speed internet in rural areas",
+        "Improved digital access",
+        "Online education and services",
+        "Support for digital governance"
+    ],
+    apply:
+    "Benefits are implemented through government broadband connectivity projects.",
+    description:
+    "BharatNet Project aims to improve internet connectivity in rural India through fiber network infrastructure."
+},
+{
+    name: "🚺 Mahila Shakti Kendra Scheme",
+    category: "Women Empowerment",
+    benefits: [
+        "Support for rural women empowerment",
+        "Skill development opportunities",
+        "Awareness about government schemes",
+        "Community participation programs"
+    ],
+    apply:
+    "Women can apply through district women welfare offices and local self-help group centers using Aadhaar Card and identity proof.",
+    description:
+    "Mahila Shakti Kendra Scheme empowers rural women through skill development, awareness programs, and community participation initiatives."
+},
+
+{
+    name: "👩‍🏫 National Apprenticeship Promotion Scheme",
+    category: "Employment & Training",
+    benefits: [
+        "Industrial apprenticeship opportunities",
+        "Skill-based practical training",
+        "Monthly stipend support",
+        "Better employment opportunities"
+    ],
+    apply:
+    "Students and job seekers can apply through apprenticeship portals and participating industries using educational documents and Aadhaar Card.",
+    description:
+    "National Apprenticeship Promotion Scheme encourages practical industrial training and skill development for youth."
+},
+
+{
+    name: "🏗️ Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+    category: "Rural Skill Development",
+    benefits: [
+        "Free skill training for rural youth",
+        "Placement assistance",
+        "Industry-relevant courses",
+        "Improved employment opportunities"
+    ],
+    apply:
+    "Rural youth can apply through training centers and rural development offices using Aadhaar Card and educational documents.",
+    description:
+    "DDU-GKY provides skill training and employment opportunities to rural youth for sustainable livelihoods."
+},
+
+{
+    name: "🧒 National Creche Scheme",
+    category: "Child Care",
+    benefits: [
+        "Daycare facilities for children",
+        "Nutrition and healthcare support",
+        "Safe environment for children",
+        "Support for working mothers"
+    ],
+    apply:
+    "Eligible mothers can apply through child welfare centers and local women development offices.",
+    description:
+    "National Creche Scheme provides daycare and child support services for children of working mothers."
+},
+
+{
+    name: "🍲 Poshan Abhiyaan",
+    category: "Nutrition & Health",
+    benefits: [
+        "Nutrition support for women and children",
+        "Reduction in malnutrition",
+        "Health monitoring services",
+        "Awareness about healthy living"
+    ],
+    apply:
+    "Benefits are available through Anganwadi centers and healthcare departments.",
+    description:
+    "Poshan Abhiyaan aims to improve nutritional outcomes among children, pregnant women, and lactating mothers."
+},
+
+{
+    name: "🧾 PM Vishwakarma Yojana",
+    category: "Traditional Workers Support",
+    benefits: [
+        "Financial assistance for artisans",
+        "Skill training programs",
+        "Tool kit incentives",
+        "Support for traditional occupations"
+    ],
+    apply:
+    "Traditional artisans can apply through CSC centers or official portals using Aadhaar Card and occupation proof.",
+    description:
+    "PM Vishwakarma Yojana supports traditional artisans and craftsmen through financial aid, training, and modern tools."
+},
+
+{
+    name: "🏞️ AMRUT Mission",
+    category: "Urban Infrastructure",
+    benefits: [
+        "Improved water supply systems",
+        "Better sewage infrastructure",
+        "Urban transport development",
+        "Enhanced public amenities"
+    ],
+    apply:
+    "Benefits are implemented through municipal corporations and urban local bodies.",
+    description:
+    "AMRUT Mission focuses on improving urban infrastructure, water supply, sanitation, and transportation systems."
+},
+
+{
+    name: "🚜 Sub-Mission on Agricultural Mechanization",
+    category: "Agriculture Technology",
+    benefits: [
+        "Subsidies on farming equipment",
+        "Modern agricultural machinery support",
+        "Improved farming productivity",
+        "Reduced manual labor"
+    ],
+    apply:
+    "Farmers can apply through agriculture departments using Aadhaar Card, land records, and bank account details.",
+    description:
+    "The scheme promotes the use of modern farming machinery to improve agricultural efficiency and productivity."
+},
+
+{
+    name: "🧑‍🔬 INSPIRE Scholarship Scheme",
+    category: "Science Education",
+    benefits: [
+        "Scholarships for science students",
+        "Support for research careers",
+        "Encouragement for scientific education",
+        "Financial aid for higher studies"
+    ],
+    apply:
+    "Eligible students can apply through scholarship portals using academic records and identity documents.",
+    description:
+    "INSPIRE Scholarship Scheme encourages talented students to pursue careers in science and research."
+},
+
+{
+    name: "🚍 National Common Mobility Card Scheme",
+    category: "Public Transport",
+    benefits: [
+        "Single card for multiple transport systems",
+        "Cashless travel convenience",
+        "Easy metro and bus access",
+        "Digital transportation services"
+    ],
+    apply:
+    "Citizens can obtain cards from participating banks and transport authorities.",
+    description:
+    "National Common Mobility Card enables seamless digital payments across public transportation systems."
+},
+
+{
+    name: "🪴 National Bamboo Mission",
+    category: "Agriculture & Forestry",
+    benefits: [
+        "Support for bamboo cultivation",
+        "Financial assistance for farmers",
+        "Promotion of bamboo industries",
+        "Employment generation"
+    ],
+    apply:
+    "Farmers can apply through forest departments and agriculture offices using land documents.",
+    description:
+    "National Bamboo Mission promotes bamboo cultivation, processing industries, and sustainable rural employment."
+},
+
+{
+    name: "🏥 Rashtriya Bal Swasthya Karyakram",
+    category: "Child Healthcare",
+    benefits: [
+        "Health screening for children",
+        "Early disease detection",
+        "Free medical treatment support",
+        "Improved child healthcare services"
+    ],
+    apply:
+    "Children can avail services through schools, Anganwadi centers, and government hospitals.",
+    description:
+    "RBSK focuses on early identification and treatment of health conditions among children."
+},
+
+{
+    name: "🌊 Namami Gange Programme",
+    category: "River Conservation",
+    benefits: [
+        "River cleaning initiatives",
+        "Pollution control measures",
+        "Environmental conservation",
+        "Improved water quality"
+    ],
+    apply:
+    "Implemented through environmental departments and local authorities.",
+    description:
+    "Namami Gange Programme aims to clean and conserve the Ganga river through pollution control and environmental protection."
+},
+
+{
+    name: "🏭 Production Linked Incentive (PLI) Scheme",
+    category: "Industrial Development",
+    benefits: [
+        "Support for manufacturing industries",
+        "Boost to domestic production",
+        "Employment generation",
+        "Encouragement for investments"
+    ],
+    apply:
+    "Industries can apply through official ministry portals using business registration and production documents.",
+    description:
+    "PLI Scheme encourages domestic manufacturing and industrial growth through performance-based incentives."
+},
+
+{
+    name: "🧑‍🏭 PM Kaushal Vikas Yojana",
+    category: "Skill Development",
+    benefits: [
+        "Free vocational training",
+        "Industry certification",
+        "Placement assistance",
+        "Employment-oriented courses"
+    ],
+    apply:
+    "Youth can enroll through authorized training centers using Aadhaar Card and educational certificates.",
+    description:
+    "PM Kaushal Vikas Yojana improves employability by providing industry-relevant skill training."
+},
+
+{
+    name: "🚰 Atal Bhujal Yojana",
+    category: "Water Conservation",
+    benefits: [
+        "Groundwater conservation programs",
+        "Sustainable water management",
+        "Community participation initiatives",
+        "Improved water availability"
+    ],
+    apply:
+    "Implemented through water resource departments and local governance bodies.",
+    description:
+    "Atal Bhujal Yojana promotes sustainable groundwater management and water conservation practices."
+},
+
+{
+    name: "🌐 PM-WANI Scheme",
+    category: "Public Wi-Fi Services",
+    benefits: [
+        "Affordable public Wi-Fi access",
+        "Improved internet connectivity",
+        "Digital inclusion support",
+        "Enhanced online access"
+    ],
+    apply:
+    "Citizens can access services through registered public Wi-Fi hotspots.",
+    description:
+    "PM-WANI Scheme promotes public Wi-Fi infrastructure and affordable internet access."
+},
+
+{
+    name: "🧑‍🌾 National Livestock Mission",
+    category: "Livestock Development",
+    benefits: [
+        "Support for livestock farming",
+        "Financial aid for animal husbandry",
+        "Improved livestock productivity",
+        "Veterinary healthcare assistance"
+    ],
+    apply:
+    "Farmers can apply through animal husbandry departments using livestock and identity documents.",
+    description:
+    "National Livestock Mission supports livestock development, animal healthcare, and rural employment generation."
+},
+{
+    name: "🌾 मुख्यमंत्री किसान सन्मान योजना",
+    category: "Maharashtra Farmer Welfare",
+    eligibility:
+    "Small and marginal farmers residing in Maharashtra with eligible agricultural land records.",
+    documents: [
+        "Aadhaar Card",
+        "7/12 Land Record",
+        "Bank Passbook",
+        "Residence Proof"
+    ],
+    benefits: [
+        "Direct financial assistance to farmers",
+        "Support for crop cultivation",
+        "Income support for agricultural families"
+    ],
+    apply:
+    "Farmers can apply through MahaDBT Portal or local agriculture office.",
+    description:
+    "Mukhyamantri Kisan Samman Yojana provides financial assistance to eligible farmers in Maharashtra to improve agricultural productivity and reduce financial burden."
+},
+
+{
+    name: "👩 Majhi Kanya Bhagyashree Scheme",
+    category: "Girl Child Welfare",
+    eligibility:
+    "Applicable for girls born in Maharashtra in economically weaker families.",
+    documents: [
+        "Birth Certificate",
+        "Aadhaar Card",
+        "Income Certificate",
+        "Bank Account Details"
+    ],
+    benefits: [
+        "Financial security for girl child",
+        "Educational assistance",
+        "Encourages girl child welfare"
+    ],
+    apply:
+    "Parents can apply through Women and Child Development Department offices.",
+    description:
+    "Majhi Kanya Bhagyashree Scheme promotes girl child education, protection, and financial support for families in Maharashtra."
+},
+
+{
+    name: "🏥 Mahatma Jyotiba Phule Jan Arogya Yojana",
+    category: "Healthcare Support",
+    eligibility:
+    "Economically weaker families and eligible residents of Maharashtra.",
+    documents: [
+        "Aadhaar Card",
+        "Ration Card",
+        "Residence Proof",
+        "Health Documents"
+    ],
+    benefits: [
+        "Cashless hospitalization",
+        "Free medical treatments",
+        "Coverage for major surgeries"
+    ],
+    apply:
+    "Beneficiaries can register at empanelled hospitals or health camps.",
+    description:
+    "Mahatma Jyotiba Phule Jan Arogya Yojana offers financial protection and quality healthcare services for low-income families."
+},
+
+{
+    name: "🏡 Ramai Awas Yojana",
+    category: "Housing Scheme",
+    eligibility:
+    "Scheduled Caste families in Maharashtra without permanent housing.",
+    documents: [
+        "Caste Certificate",
+        "Income Certificate",
+        "Residence Proof",
+        "Aadhaar Card"
+    ],
+    benefits: [
+        "Financial support for house construction",
+        "Housing assistance for poor families",
+        "Improved living conditions"
+    ],
+    apply:
+    "Applications can be submitted through local municipal offices or Gram Panchayat.",
+    description:
+    "Ramai Awas Yojana aims to provide affordable housing support to Scheduled Caste families in Maharashtra."
+},
+
+{
+    name: "🧑‍🎓 Rajarshi Shahu Maharaj Scholarship",
+    category: "Education Scholarship",
+    eligibility:
+    "Economically weaker students pursuing higher education in Maharashtra.",
+    documents: [
+        "Income Certificate",
+        "Aadhaar Card",
+        "College Admission Proof",
+        "Bank Account Details"
+    ],
+    benefits: [
+        "Scholarship assistance",
+        "Tuition fee support",
+        "Educational encouragement"
+    ],
+    apply:
+    "Students can apply through MahaDBT Scholarship Portal.",
+    description:
+    "Rajarshi Shahu Maharaj Scholarship supports deserving students financially for higher education."
+},
+
+{
+    name: "🚺 Savitribai Phule Scholarship Scheme",
+    category: "Girls Education",
+    eligibility:
+    "Girl students from economically weaker backgrounds in Maharashtra.",
+    documents: [
+        "School ID",
+        "Income Certificate",
+        "Aadhaar Card",
+        "Bank Details"
+    ],
+    benefits: [
+        "Scholarship for girl students",
+        "Encourages school education",
+        "Financial assistance"
+    ],
+    apply:
+    "Apply through schools or Maharashtra scholarship portals.",
+    description:
+    "Savitribai Phule Scholarship Scheme promotes education among girls and reduces dropout rates."
+},
+
+{
+    name: "🧓 Sanjay Gandhi Niradhar Yojana",
+    category: "Social Welfare",
+    eligibility:
+    "Destitute persons, widows, disabled citizens, and economically weak individuals.",
+    documents: [
+        "Income Certificate",
+        "Aadhaar Card",
+        "Residence Proof",
+        "Bank Passbook"
+    ],
+    benefits: [
+        "Monthly financial pension",
+        "Social security support",
+        "Assistance for vulnerable groups"
+    ],
+    apply:
+    "Applications are accepted through Tahsildar office or social welfare department.",
+    description:
+    "Sanjay Gandhi Niradhar Yojana provides financial assistance to needy and vulnerable citizens."
+},
+
+{
+    name: "👷 Building and Other Construction Workers Scheme",
+    category: "Labour Welfare",
+    eligibility:
+    "Registered construction workers in Maharashtra.",
+    documents: [
+        "Worker Registration Card",
+        "Aadhaar Card",
+        "Bank Passbook",
+        "Residence Proof"
+    ],
+    benefits: [
+        "Accident assistance",
+        "Educational benefits for children",
+        "Medical support",
+        "Pension benefits"
+    ],
+    apply:
+    "Workers can register through labour department offices.",
+    description:
+    "The scheme provides welfare and social security benefits for construction workers."
+},
+
+{
+    name: "🚜 Dr. Punjabrao Deshmukh Hostel Maintenance Allowance",
+    category: "Student Welfare",
+    eligibility:
+    "Students studying outside their hometown in Maharashtra.",
+    documents: [
+        "College Admission Receipt",
+        "Hostel Proof",
+        "Income Certificate",
+        "Aadhaar Card"
+    ],
+    benefits: [
+        "Hostel maintenance allowance",
+        "Support for higher education",
+        "Financial assistance"
+    ],
+    apply:
+    "Apply through MahaDBT Portal.",
+    description:
+    "The scheme helps students manage hostel and living expenses during higher education."
+},
+
+{
+    name: "🌱 National Bamboo Mission",
+    category: "Agriculture & Rural Development",
+    eligibility:
+    "Farmers and rural entrepreneurs interested in bamboo cultivation.",
+    documents: [
+        "Land Documents",
+        "Aadhaar Card",
+        "Bank Passbook"
+    ],
+    benefits: [
+        "Subsidy for bamboo plantation",
+        "Support for bamboo industry",
+        "Income generation opportunities"
+    ],
+    apply:
+    "Applications are accepted through agriculture department offices.",
+    description:
+    "National Bamboo Mission promotes bamboo cultivation and rural economic development."
+},
+
+{
+    name: "🏭 Prime Minister Employment Generation Programme (PMEGP)",
+    category: "Employment & Entrepreneurship",
+    eligibility:
+    "Individuals above 18 years interested in starting micro-enterprises.",
+    documents: [
+        "Aadhaar Card",
+        "Project Report",
+        "Bank Details",
+        "Educational Qualification"
+    ],
+    benefits: [
+        "Subsidized business loans",
+        "Employment generation",
+        "Financial support for startups"
+    ],
+    apply:
+    "Applications can be submitted online through KVIC portal.",
+    description:
+    "PMEGP supports entrepreneurs in establishing small businesses and generating employment."
+},
+
+{
+    name: "🏫 National Means-cum-Merit Scholarship",
+    category: "Student Scholarship",
+    eligibility:
+    "Meritorious students from economically weaker families studying in government schools.",
+    documents: [
+        "School Certificate",
+        "Income Certificate",
+        "Aadhaar Card",
+        "Bank Details"
+    ],
+    benefits: [
+        "Scholarship assistance",
+        "Encouragement for education",
+        "Support for economically weaker students"
+    ],
+    apply:
+    "Students can apply through education department portals.",
+    description:
+    "The scholarship aims to reduce school dropout rates among talented students."
+},
+
+{
+    name: "👩‍🔬 Vigyan Jyoti Scheme",
+    category: "Women Education & STEM",
+    eligibility:
+    "Girl students interested in science and technology education.",
+    documents: [
+        "School ID",
+        "Aadhaar Card",
+        "Academic Records"
+    ],
+    benefits: [
+        "STEM education encouragement",
+        "Career guidance",
+        "Scholarship support"
+    ],
+    apply:
+    "Applications are invited through educational institutions.",
+    description:
+    "Vigyan Jyoti Scheme encourages girls to pursue careers in STEM fields."
+},
+
+{
+    name: "🚴 National Apprenticeship Promotion Scheme",
+    category: "Skill Development",
+    eligibility:
+    "Youth seeking apprenticeship training opportunities.",
+    documents: [
+        "Educational Certificates",
+        "Aadhaar Card",
+        "Bank Account"
+    ],
+    benefits: [
+        "Skill training",
+        "Monthly stipend",
+        "Industry exposure"
+    ],
+    apply:
+    "Candidates can register on apprenticeship portals.",
+    description:
+    "The scheme promotes practical skill development and employment opportunities for youth."
+},
+{
+    name: "👩 Ujjwala Mahila Silai Machine Scheme",
+    category: "Women Welfare",
+    eligibility:
+    "Economically weaker women interested in tailoring work.",
+    documents: [
+        "Aadhaar Card",
+        "Income Certificate",
+        "Passport Size Photo"
+    ],
+    benefits: [
+        "Free sewing machine support",
+        "Self-employment opportunities",
+        "Financial independence",
+        "Skill development support"
+    ],
+    apply:
+    "Women can apply through women welfare offices and self-help groups.",
+    description:
+    "The scheme helps women become financially independent through tailoring and home-based employment opportunities."
+},
+
+{
+    name: "👩‍⚖️ Manodhairya Yojana",
+    category: "Women Welfare",
+    eligibility:
+    "Women victims of violence, abuse, or acid attacks.",
+    documents: [
+        "Police Complaint",
+        "Medical Report",
+        "Identity Proof"
+    ],
+    benefits: [
+        "Financial assistance",
+        "Rehabilitation support",
+        "Counselling services",
+        "Medical aid"
+    ],
+    apply:
+    "Applications can be submitted through district women welfare offices.",
+    description:
+    "Manodhairya Yojana provides rehabilitation and financial support to women affected by violence and abuse."
+},
+
+{
+    name: "🤰 Janani Suraksha Yojana",
+    category: "Healthcare",
+    eligibility:
+    "Pregnant women from economically weaker sections.",
+    documents: [
+        "Aadhaar Card",
+        "Pregnancy Registration Card",
+        "Bank Account Details"
+    ],
+    benefits: [
+        "Financial support for delivery",
+        "Free maternal healthcare",
+        "Institutional delivery encouragement",
+        "Reduced maternal mortality"
+    ],
+    apply:
+    "Pregnant women can register at government hospitals or Anganwadi centers.",
+    description:
+    "Janani Suraksha Yojana promotes safe motherhood through financial and healthcare support for pregnant women."
+},
+
+{
+    name: "💉 Universal Immunization Programme",
+    category: "Healthcare",
+    eligibility:
+    "Children and pregnant women.",
+    documents: [
+        "Child Health Card",
+        "Aadhaar Card"
+    ],
+    benefits: [
+        "Free vaccination services",
+        "Disease prevention",
+        "Child healthcare protection",
+        "Maternal immunization"
+    ],
+    apply:
+    "Vaccination services are available at government hospitals and health centers.",
+    description:
+    "The programme provides free immunization against life-threatening diseases for children and pregnant women."
+},
+
+{
+    name: "🎓 INSPIRE Internship Scheme",
+    category: "Education",
+    eligibility:
+    "Science students with strong academic performance.",
+    documents: [
+        "Academic Certificates",
+        "School ID",
+        "Aadhaar Card"
+    ],
+    benefits: [
+        "Science internship opportunities",
+        "Research exposure",
+        "Career guidance",
+        "Scholarship support"
+    ],
+    apply:
+    "Students can apply through official INSPIRE portals.",
+    description:
+    "INSPIRE Internship Scheme encourages talented students to pursue careers in science and innovation."
+},
+
+{
+    name: "📘 National Digital Library Scheme",
+    category: "Education",
+    eligibility:
+    "Students and educational institutions.",
+    documents: [
+        "Student ID",
+        "Mobile Number"
+    ],
+    benefits: [
+        "Access to digital books",
+        "Online educational resources",
+        "Free learning materials",
+        "Remote education support"
+    ],
+    apply:
+    "Students can register online through the National Digital Library platform.",
+    description:
+    "The scheme provides digital educational resources and online learning materials for students."
+},
+
+{
+    name: "🌾 Namo Shetkari Mahasanman Nidhi Yojana",
+    category: "Farmer Welfare",
+    eligibility:
+    "Small and marginal farmers in Maharashtra.",
+    documents: [
+        "Aadhaar Card",
+        "Land Records",
+        "Bank Passbook"
+    ],
+    benefits: [
+        "Annual financial support",
+        "Direct benefit transfer",
+        "Agriculture assistance",
+        "Income support"
+    ],
+    apply:
+    "Farmers can apply through agriculture offices or government portals.",
+    description:
+    "The scheme provides direct financial assistance to eligible farmers in Maharashtra." 
+},
+
+{
+    name: "🚜 Krishi Samruddhi Yojana",
+    category: "Farmer Welfare",
+    eligibility:
+    "Farmers involved in sustainable agriculture activities.",
+    documents: [
+        "Land Records",
+        "Aadhaar Card",
+        "Bank Details"
+    ],
+    benefits: [
+        "Agriculture modernization support",
+        "Climate-resilient farming",
+        "Micro-irrigation assistance",
+        "Organic farming encouragement"
+    ],
+    apply:
+    "Farmers can apply through Maharashtra agriculture department offices.",
+    description:
+    "Krishi Samruddhi Yojana promotes sustainable farming and agricultural productivity improvements."
+},
+
+{
+    name: "💼 मुख्यमंत्री युवा कार्य प्रशिक्षण योजना",
+    category: "Employment",
+    eligibility:
+    "Unemployed youth in Maharashtra.",
+    documents: [
+        "Educational Certificates",
+        "Aadhaar Card",
+        "Residence Proof"
+    ],
+    benefits: [
+        "Skill training",
+        "Employment opportunities",
+        "Monthly stipend",
+        "Industry exposure"
+    ],
+    apply:
+    "Youth can register through Maharashtra employment portals.",
+    description:
+    "The scheme provides employment-oriented training and skill development for youth."
+},
+
+{
+    name: "🏢 Chief Minister Employment Generation Programme",
+    category: "Employment",
+    eligibility:
+    "Youth interested in starting self-employment businesses.",
+    documents: [
+        "Business Proposal",
+        "Aadhaar Card",
+        "Bank Details"
+    ],
+    benefits: [
+        "Business loan support",
+        "Subsidies for startups",
+        "Self-employment opportunities",
+        "Entrepreneurship promotion"
+    ],
+    apply:
+    "Applications can be submitted through district industries centers.",
+    description:
+    "The programme supports self-employment and entrepreneurship among unemployed youth."
+},
+
+{
+    name: "🏞️ Jalyukt Shivar Abhiyan",
+    category: "Maharashtra Schemes",
+    eligibility:
+    "Villages and farmers in drought-prone regions of Maharashtra.",
+    documents: [
+        "Land Records",
+        "Village Approval Documents"
+    ],
+    benefits: [
+        "Water conservation support",
+        "Groundwater recharge",
+        "Drought prevention",
+        "Improved irrigation facilities"
+    ],
+    apply:
+    "Applications are handled through local Gram Panchayats and water resource departments.",
+    description:
+    "Jalyukt Shivar Abhiyan focuses on making Maharashtra villages drought-free through water conservation projects."
+},
+
+{
+    name: "🏘️ Shiv Bhojan Yojana",
+    category: "Maharashtra Schemes",
+    eligibility:
+    "Economically weaker citizens in Maharashtra.",
+    documents: [
+        "Basic Identity Proof"
+    ],
+    benefits: [
+        "Affordable nutritious meals",
+        "Food support for poor citizens",
+        "Low-cost meal facilities",
+        "Improved food security"
+    ],
+    apply:
+    "Citizens can directly visit Shiv Bhojan centers.",
+    description:
+    "Shiv Bhojan Yojana provides affordable meals to economically weaker citizens across Maharashtra."
+}
+];
+
+// 🎨 LOAD SCHEMES
+function renderSchemes(data){
+
+    const container =
+        document.getElementById("schemeContainer");
+
+    container.innerHTML = "";
+
+    data.forEach(scheme => {
+
+        container.innerHTML += `
+
+        <div class="scheme-card">
+
+            <div class="scheme-title">
+                ${scheme.name || "No Name"}
+            </div>
+
+            <div class="category">
+                ${scheme.category || "General"}
+            </div>
+
+            <p>
+                ${scheme.description || "No description available."}
+            </p>
+
+            <div class="section-title">
+                ✅ Eligibility
+            </div>
+
+            <p>
+                ${scheme.eligibility || "Eligibility details not available."}
+            </p>
+
+            <div class="section-title">
+                📄 Required Documents
+            </div>
+
+            <ul>
+                ${
+                    scheme.documents
+                    ? scheme.documents.map(doc =>
+                        `<li>${doc}</li>`
+                    ).join("")
+                    : "<li>Documents information not available.</li>"
+                }
+            </ul>
+
+            <div class="section-title">
+                🎁 Benefits
+            </div>
+
+            <ul>
+                ${
+                    scheme.benefits
+                    ? scheme.benefits.map(b =>
+                        `<li>${b}</li>`
+                    ).join("")
+                    : "<li>Benefits information not available.</li>"
+                }
+            </ul>
+
+            <div class="section-title">
+                📝 How to Apply
+            </div>
+
+            <div class="apply-box">
+                ${scheme.apply || "Application process not available."}
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+// 🚀 INITIAL LOAD
+renderSchemes(schemes);
+
+// 🔍 SEARCH FILTER
+document.getElementById("searchInput")
+.addEventListener("input", filterSchemes);
+
+document.getElementById("categoryFilter")
+.addEventListener("change", filterSchemes);
+
+function filterSchemes() {
+
+    const search =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const category =
+        document.getElementById("categoryFilter")
+        .value;
+
+    const filtered = schemes.filter(scheme => {
+
+        // Search by scheme name + category
+        const matchesSearch =
+            scheme.name.toLowerCase().includes(search) ||
+            scheme.category.toLowerCase().includes(search);
+
+        // Show all schemes if "All" selected
+        const matchesCategory =
+            category === "All" ||
+            scheme.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    renderSchemes(filtered);
+}
+
+</script>
+
+</body>
+</html>

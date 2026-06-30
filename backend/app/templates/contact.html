@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Authorities | GovMate</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:#f4f7fb;
+    color:#1e293b;
+    min-height:100vh;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    width:100%;
+    background:#175990;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    box-shadow:0 2px 14px rgba(0,0,0,0.15);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand img{
+    width:62px;
+    height:62px;
+    object-fit:contain;
+}
+
+.brand-text h2{
+    margin:0;
+    font-size:28px;
+    font-weight:700;
+}
+
+.brand-text small{
+    color:#dbeafe;
+    font-size:14px;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    padding:40px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ================= PAGE HEADER ================= */
+
+.page-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.page-header h1{
+    font-size:42px;
+    color:#0f172a;
+    margin-bottom:12px;
+}
+
+.page-header p{
+    color:#64748b;
+    max-width:760px;
+    margin:auto;
+    line-height:1.8;
+    font-size:16px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    position:relative;
+    margin-bottom:35px;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px 20px 16px 50px;
+    border:none;
+    border-radius:16px;
+    background:white;
+    font-size:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    outline:none;
+}
+
+.search-box i{
+    position:absolute;
+    left:18px;
+    top:18px;
+    color:#64748b;
+}
+
+/* ================= GRID ================= */
+
+.authority-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:24px;
+}
+
+/* ================= CARD ================= */
+
+.authority-card{
+    background:white;
+    border-radius:22px;
+    padding:26px;
+    box-shadow:0 6px 24px rgba(15,23,42,0.08);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.authority-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:#175990;
+}
+
+.authority-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* ================= TOP ================= */
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    align-items:flex-start;
+}
+
+.left h3{
+    font-size:22px;
+    margin-bottom:10px;
+    color:#0f172a;
+}
+
+.number{
+    font-size:16px;
+    color:#475569;
+    margin-bottom:10px;
+}
+
+/* ================= TAG ================= */
+
+.tag{
+    display:inline-block;
+    background:#e0f2fe;
+    color:#0369a1;
+    padding:7px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ================= CALL BUTTON ================= */
+
+.call-btn{
+    background:#16a34a;
+    color:white;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:0.3s;
+    white-space:nowrap;
+}
+
+.call-btn:hover{
+    background:#15803d;
+}
+
+/* ================= DESCRIPTION ================= */
+
+.description{
+    margin-top:22px;
+    color:#475569;
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* ================= ACTIONS ================= */
+
+.card-actions{
+    margin-top:22px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.action-btn{
+    flex:1;
+    min-width:120px;
+    text-align:center;
+    padding:11px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.primary{
+    background:#175990;
+    color:white;
+}
+
+.primary:hover{
+    background:#12466f;
+}
+
+.secondary{
+    background:#eef2ff;
+    color:#3730a3;
+}
+
+.secondary:hover{
+    background:#dbeafe;
+}
+
+/* ================= FOOTER INFO ================= */
+
+.info-banner{
+    margin-top:50px;
+    background:linear-gradient(
+        135deg,
+        #175990,
+        #2563eb
+    );
+
+    border-radius:24px;
+    padding:35px;
+    color:white;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(37,99,235,0.25);
+}
+
+.info-banner h2{
+    margin-bottom:12px;
+    font-size:30px;
+}
+
+.info-banner p{
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    color:#e2e8f0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .topbar{
+        padding:14px 18px;
+    }
+
+    .brand img{
+        width:52px;
+        height:52px;
+    }
+
+    .brand-text h2{
+        font-size:22px;
+    }
+
+    .page-header h1{
+        font-size:34px;
+    }
+
+    .card-top{
+        flex-direction:column;
+    }
+
+    .call-btn{
+        width:100%;
+        justify-content:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+            <h2>GovMate</h2>
+            <small>Smart Civic Services Portal</small>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>🏛️ Government Authorities Directory</h1>
+
+            <p>
+                Quickly connect with civic departments,
+                emergency services, and public authorities
+                for complaints, emergency support, and
+                municipal assistance.
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <i class="fas fa-search"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search authority, department or service..."
+            >
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="authority-grid" id="authorityList"></div>
+
+        <!-- INFO -->
+
+        <div class="info-banner">
+
+            <h2>📞 24×7 Civic Assistance</h2>
+
+            <p>
+                GovMate helps citizens connect with verified
+                government authorities and emergency services
+                instantly for safer, smarter, and more responsive
+                civic governance.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// ================= AUTHORITIES =================
+
+const authorities = [
+
+{
+    name: "🚓 Police Emergency",
+    number: "100",
+    tag: "Emergency Law Enforcement",
+    description:
+    "The Police Emergency Service is responsible for maintaining public safety, law enforcement, crime prevention, and emergency response operations. Citizens may contact this helpline to report theft, suspicious activity, violence, public disturbances, cybercrime, missing persons, or any emergency situation requiring immediate police assistance. The department works continuously to ensure peace, security, and protection of citizens."
+},
+
+{
+    name: "🔥 Fire Brigade",
+    number: "101",
+    tag: "Fire & Rescue Services",
+    description:
+    "The Fire Brigade provides emergency response services related to fire accidents, gas leaks, building collapses, industrial hazards, and rescue operations. The department also conducts fire safety inspections and awareness programs to reduce fire-related risks in residential and commercial areas. Citizens are advised to immediately contact this service during any fire emergency or hazardous incident."
+},
+
+{
+    name: "🚑 Ambulance",
+    number: "102",
+    tag: "Medical Emergency Services",
+    description:
+    "The Ambulance Service provides immediate medical transportation and emergency healthcare support during accidents, health emergencies, disasters, and critical situations. The department ensures rapid response and safe transportation of patients to nearby healthcare facilities for urgent treatment and medical assistance."
+},
+
+{
+    name: "👩 Women Helpline",
+    number: "1091",
+    tag: "Women Safety & Support",
+    description:
+    "The Women Helpline offers immediate support and assistance to women facing harassment, violence, domestic abuse, stalking, discrimination, or any threat to their safety and dignity. The service ensures confidential support, legal guidance, emergency protection, and coordination with law enforcement agencies to safeguard women's rights and security."
+},
+
+{
+    name: "👶 Child Helpline",
+    number: "1098",
+    tag: "Child Protection Services",
+    description:
+    "The Child Helpline is a dedicated emergency service for children in distress, abuse, neglect, child labor, trafficking, missing child cases, or unsafe living conditions. The service works to protect children's rights, ensure safety, provide rescue assistance, and coordinate rehabilitation and welfare support through child protection authorities."
+},
+
+{
+    name: "🛣️ Road Department",
+    number: "0712-2567035",
+    tag: "Road & Infrastructure Maintenance",
+    description:
+    "The Road Department is responsible for the development, repair, and maintenance of public roads, footpaths, dividers, and transportation infrastructure. Citizens may report potholes, damaged roads, broken footpaths, unsafe road conditions, or damaged public infrastructure requiring immediate maintenance and repair."
+},
+
+{
+    name: "⚡ Electricity Department",
+    number: "1912",
+    tag: "Electrical Services & Safety",
+    description:
+    "The Electricity Department manages power distribution, public electrical infrastructure, street lighting systems, and electricity-related emergency services. Citizens may contact the department regarding power outages, damaged electrical poles, transformer failures, loose electrical wires, or unsafe electrical conditions affecting public safety."
+},
+
+{
+    name: "🚰 Drainage Department",
+    number: "0712-2567022",
+    tag: "Drainage & Sewage Management",
+    description:
+    "The Drainage Department oversees drainage systems, sewage pipelines, stormwater infrastructure, and sanitation-related public services. Citizens can report issues such as sewage leakage, blocked drains, open manholes, drainage overflow, and waterlogging situations that may affect public hygiene and safety."
+},
+
+{
+    name: "🧹 Sanitation Department",
+    number: "0712-2567044",
+    tag: "Cleanliness & Waste Management",
+    description:
+    "The Sanitation Department is responsible for maintaining public cleanliness, waste collection systems, garbage disposal management, and sanitation operations throughout the city. Citizens may report garbage accumulation, overflowing dustbins, illegal dumping activities, or sanitation-related concerns impacting public health and hygiene."
+},
+
+{
+    name: "💧 Water Supply Department",
+    number: "0712-2567055",
+    tag: "Water Supply Services",
+    description:
+    "The Water Supply Department manages the city's water distribution network, water pipeline maintenance, supply operations, and water quality monitoring. Citizens may contact the department regarding water leakage, pipeline damage, contaminated water supply, irregular water distribution, or interruptions in water services."
+},
+
+{
+    name: "🚦 Traffic Police Department",
+    number: "103",
+    tag: "Traffic Regulation & Road Safety",
+    description:
+    "The Traffic Police Department regulates traffic movement, road safety enforcement, signal operations, and traffic management systems. Citizens can report traffic signal failures, illegal parking, road obstructions, accident-prone areas, or unsafe traffic conditions requiring immediate attention and enforcement."
+},
+
+{
+    name: "🚨 Disaster Management",
+    number: "1077",
+    tag: "Disaster Response & Relief",
+    description:
+    "The Disaster Management Authority coordinates emergency rescue operations, relief services, evacuation support, and crisis management during natural disasters, floods, severe weather conditions, fires, and other public emergencies. Citizens should contact this department during large-scale emergencies requiring immediate government response and disaster assistance."
+},
+
+{
+    name: "🌳 Garden Department",
+    number: "0712-2567066",
+    tag: "Public Gardens & Green Spaces",
+    description:
+    "The Garden Department is responsible for maintaining public parks, gardens, plantations, roadside greenery, and environmental beautification projects. Citizens may report fallen trees, unsafe branches, damaged parks, or issues related to public green spaces and urban environmental maintenance."
+},
+
+{
+    name: "🌫️ Pollution Control Board",
+    number: "18002334355",
+    tag: "Environmental Protection Services",
+    description:
+    "The Pollution Control Board monitors environmental quality and enforces regulations concerning air pollution, water pollution, industrial emissions, hazardous waste disposal, and noise pollution. Citizens can report excessive pollution, industrial contamination, or environmental hazards affecting public health and ecological safety."
+},
+
+{
+    name: "🐕 Animal Control Department",
+    number: "0712-2567077",
+    tag: "Animal Welfare & Public Safety",
+    description:
+    "The Animal Control Department handles stray animal management, rescue operations, animal-related emergencies, vaccination drives, and public safety concerns involving animals. Citizens may report injured animals, aggressive stray animals, or situations requiring immediate animal rescue and welfare assistance."
+},
+
+{
+    name: "🏢 Municipal Corporation",
+    number: "0712-2567000",
+    tag: "Urban Governance & Civic Administration",
+    description:
+    "The Municipal Corporation is the primary civic administrative authority responsible for urban governance, city infrastructure development, taxation, sanitation management, public services, and municipal administration. Citizens may contact the corporation regarding civic grievances, administrative support, public infrastructure concerns, and general municipal services."
+},
+
+{
+    name: "🏫 Education Department",
+    number: "0712-2567088",
+    tag: "Educational Administration",
+    description:
+    "The Education Department oversees public educational institutions, academic infrastructure, school administration, educational welfare programs, and student support services. Citizens may contact the department regarding school-related civic issues, educational facility concerns, or administrative matters involving public educational institutions."
+},
+
+{
+    name: "🏥 Health Department",
+    number: "108",
+    tag: "Public Health Services",
+    description:
+    "The Health Department manages public healthcare services, disease prevention programs, medical emergency coordination, sanitation health inspections, and public health awareness initiatives. Citizens may contact the department regarding healthcare emergencies, public health risks, hospital-related concerns, or disease outbreak information."
+},
+
+{
+    name: "🧹 Swachh Bharat",
+    number: "1969",
+    tag: "National Cleanliness Mission",
+    description:
+    "Swachh Bharat Mission is a nationwide cleanliness and sanitation initiative focused on waste management, public hygiene, sanitation awareness, and maintaining clean public spaces. Citizens may report cleanliness-related concerns and support initiatives aimed at improving environmental hygiene and sanitation standards."
+},
+
+{
+    name: "⚡ Electricity (MSEDCL)",
+    number: "1912",
+    tag: "State Electricity Distribution Services",
+    description:
+    "MSEDCL (Maharashtra State Electricity Distribution Company Limited) provides electricity distribution services, complaint resolution, outage management, and consumer support for electrical infrastructure and power supply-related concerns across the state."
+},
+
+{
+    name: "💧 Water Supply Helpline",
+    number: "1916",
+    tag: "Water Complaint Support",
+    description:
+    "The Water Supply Helpline provides quick support for water supply complaints, emergency water issues, pipeline leakages, irregular water distribution, and public water-related concerns. Citizens can use this helpline for rapid complaint registration and assistance regarding water services."
+}
+
+
+];
+
+// ================= LOAD CARDS =================
+
+function loadAuthorities(filtered = authorities){
+
+    const container =
+        document.getElementById("authorityList");
+
+    container.innerHTML = "";
+
+    filtered.forEach(auth => {
+
+        container.innerHTML += `
+
+        <div class="authority-card">
+
+            <div class="card-top">
+
+                <div class="left">
+
+                    <h3>${auth.name}</h3>
+
+                    <div class="number">
+                        📞 Helpline: ${auth.number}
+                    </div>
+
+                    <div class="tag">
+                        ${auth.tag}
+                    </div>
+
+                </div>
+
+                <a
+                    class="call-btn"
+                    href="tel:${auth.number}"
+                >
+                    <i class="fas fa-phone"></i>
+                    Call Now
+                </a>
+
+            </div>
+
+            <div class="description">
+                ${auth.description}
+            </div>
+
+            <div class="card-actions">
+
+                <a
+                    href="tel:${auth.number}"
+                    class="action-btn primary"
+                >
+                    Contact
+                </a>
+
+                <a
+                    href="/report"
+                    class="action-btn secondary"
+                >
+                    Report Issue
+                </a>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+// ================= SEARCH =================
+
+document
+.getElementById("searchInput")
+.addEventListener("input", function(){
+
+    const value =
+        this.value.toLowerCase();
+
+    const filtered =
+        authorities.filter(auth =>
+
+            auth.name.toLowerCase().includes(value)
+            ||
+            auth.tag.toLowerCase().includes(value)
+        );
+
+    loadAuthorities(filtered);
+});
+
+// ================= START =================
+
+loadAuthorities();
+
+</script>
+
+</body>
+</html>

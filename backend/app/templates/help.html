@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Help & Support - GovMate</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:#f6f8fc;
+    color:#1f2937;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    width:100%;
+    background:#175990;
+    color:white;
+    display:flex;
+    align-items:center;
+    padding:14px 28px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand img{
+    width:58px;
+    height:58px;
+}
+
+.brand-text h2{
+    font-size:25px;
+    margin-bottom:4px;
+}
+
+.brand-text small{
+    color:#dbeafe;
+    font-size:14px;
+}
+
+/* ================= PAGE ================= */
+
+.page{
+    max-width:1100px;
+    margin:auto;
+    padding:45px 20px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:white;
+    border-radius:20px;
+    padding:50px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.06);
+    margin-bottom:35px;
+}
+
+.hero h1{
+    font-size:42px;
+    color:#0f172a;
+    margin-bottom:18px;
+}
+
+.hero p{
+    color:#64748b;
+    line-height:1.9;
+    font-size:16px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    margin-top:30px;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px 18px;
+    border:1px solid #dbe3ef;
+    border-radius:14px;
+    outline:none;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.search-box input:focus{
+    border-color:#175990;
+    box-shadow:0 0 0 4px rgba(23,89,144,0.1);
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    margin-bottom:25px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.06);
+}
+
+.section h2{
+    margin-bottom:20px;
+    color:#0f172a;
+    font-size:28px;
+}
+
+/* ================= FAQ ================= */
+
+.faq{
+    border-bottom:1px solid #edf2f7;
+    padding:18px 0;
+}
+
+.faq:last-child{
+    border-bottom:none;
+}
+
+.question{
+    font-size:18px;
+    font-weight:600;
+    color:#111827;
+    margin-bottom:10px;
+}
+
+.answer{
+    color:#64748b;
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* ================= SUPPORT ================= */
+
+.support{
+    line-height:2;
+    color:#475569;
+}
+
+.support strong{
+    color:#0f172a;
+}
+
+/* ================= BUTTON ================= */
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#175990;
+    color:white;
+    text-decoration:none;
+    padding:13px 20px;
+    border-radius:12px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#0f4672;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    background:#0f172a;
+    color:#cbd5e1;
+    text-align:center;
+    padding:28px 20px;
+    margin-top:60px;
+}
+
+.footer h3{
+    color:white;
+    margin-bottom:8px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .hero{
+        padding:35px 25px;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .section{
+        padding:25px;
+    }
+
+    .brand img{
+        width:50px;
+        height:50px;
+    }
+
+    .brand-text h2{
+        font-size:22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<div class="topbar">
+
+    <div class="brand">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+
+        <div class="brand-text">
+            <h2>GovMate</h2>
+            <small>Smart Civic Services Portal</small>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= PAGE ================= -->
+
+<div class="page">
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>Help & Support</h1>
+
+        <p>
+            Welcome to the GovMate Help Center.
+            Here you can find guidance related to platform usage,
+            complaint tracking,
+            civic issue reporting,
+            document services,
+            AI assistance,
+            and citizen support features.
+            Our goal is to provide a smooth,
+            transparent,
+            and citizen-friendly digital governance experience.
+        </p>
+
+        <div class="search-box">
+
+            <input 
+                type="text"
+                placeholder="Search help topics, support articles, services..."
+            >
+
+        </div>
+
+    </div>
+
+    <!-- FAQ -->
+
+    <div class="section">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq">
+
+            <div class="question">
+                How can I report a civic issue?
+            </div>
+
+            <div class="answer">
+                Open the "Report Issue" section from the dashboard,
+                fill in the required complaint details,
+                upload supporting images if needed,
+                and submit the issue for review and action.
+            </div>
+
+        </div>
+
+        <div class="faq">
+
+            <div class="question">
+                How do I track my complaint status?
+            </div>
+
+            <div class="answer">
+                Use the tracking ID provided after complaint submission
+                in the "Response Tracking" section
+                to monitor progress and department updates.
+            </div>
+
+        </div>
+
+        <div class="faq">
+
+            <div class="question">
+                What services are available on GovMate?
+            </div>
+
+            <div class="answer">
+                GovMate provides complaint reporting,
+                issue tracking,
+                document guidance,
+                AI support,
+                government schemes information,
+                and authority contact services.
+            </div>
+
+        </div>
+
+        <div class="faq">
+
+            <div class="question">
+                How does the AI Assistant help citizens?
+            </div>
+
+            <div class="answer">
+                The AI Assistant provides instant responses related to civic services,
+                public departments,
+                complaint procedures,
+                and government schemes.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SUPPORT -->
+
+    <div class="section">
+
+        <h2>Customer Support</h2>
+
+        <div class="support">
+
+            <p>
+                <strong>Email Support:</strong>
+                support@govmate.in
+            </p>
+
+            <p>
+                <strong>Citizen Helpline:</strong>
+                +91 1800-202-2020
+            </p>
+
+            <p>
+                <strong>Support Hours:</strong>
+                Monday to Saturday — 9:00 AM to 6:00 PM
+            </p>
+
+            <p>
+                <strong>Emergency Assistance:</strong>
+                Use the Authorities Directory
+                for police,
+                ambulance,
+                fire brigade,
+                and emergency civic contacts.
+            </p>
+
+        </div>
+
+        <a href="/" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    <h3>GovMate Platform</h3>
+
+    <p>
+        Smart Digital Governance for Citizens
+    </p>
+
+</div>
+
+</body>
+</html>

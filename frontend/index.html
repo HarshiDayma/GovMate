@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Civic Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+        }
+
+        button {
+            background: purple;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .issue {
+            background: #eee;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌆 Civic Dashboard</h1>
+
+<!-- CARDS -->
+<div class="grid">
+
+    <div class="card" onclick="showSection('report')">
+        <h3>🚧 Report Issue</h3>
+        <p>Submit a new complaint</p>
+    </div>
+
+    <div class="card" onclick="loadIssues()">
+        <h3>📊 Total Issues</h3>
+        <p id="total">Click to view</p>
+    </div>
+
+    <div class="card">
+        <h3>⏱ Response Status</h3>
+        <p>See Responses Here</p>
+    </div>
+
+    <div class="card">
+        <h3>🤖 Querybot</h3>
+        <p>Ask queries and get answers Instantly</p>
+    </div>
+
+    <div class="card">
+        <h3> Admin Contacts</h3>
+        <p>Get all contacts here</p>
+    </div>
+
+</div>
+
+<!-- REPORT FORM -->
+<div id="report" class="container hidden">
+
+    <h3>Report Issue</h3>
+
+    <input type="text" id="title" placeholder="Title">
+    <textarea id="description"></textarea>
+
+    <select id="type">
+        <option>Pothole</option>
+        <option>Garbage</option>
+        <option>Water Leakage</option>
+    </select>
+
+    <input type="file" id="image">
+
+    <input type="number" id="lat" placeholder="Latitude">
+    <input type="number" id="lng" placeholder="Longitude">
+
+    <button onclick="getLocation()">Use My Location</button>
+    <button onclick="submitIssue()">Submit</button>
+
+</div>
+
+<!-- ISSUES LIST -->
+<div id="issues" class="container hidden"></div>
+
+<script>
+
+const API = "/api/issues/";
+
+// SHOW SECTION
+function showSection(id) {
+    document.getElementById("report").classList.add("hidden");
+    document.getElementById("issues").classList.add("hidden");
+
+    document.getElementById(id).classList.remove("hidden");
+}
+
+// SUBMIT ISSUE
+async function submitIssue() {
+    const formData = new FormData();
+
+    formData.append("title", title.value);
+    formData.append("description", description.value);
+    formData.append("issue_type", type.value);
+    formData.append("latitude", lat.value);
+    formData.append("longitude", lng.value);
+
+    const file = image.files[0];
+    if (file) formData.append("image", file);
+
+    await fetch(API, {
+        method: "POST",
+        body: formData
+    });
+
+    alert("Issue Submitted ✅");
+}
+
+// LOAD ISSUES
+async function loadIssues() {
+    const res = await fetch(API);
+    const data = await res.json();
+
+    showSection("issues");
+
+    const container = document.getElementById("issues");
+    container.innerHTML = `<h3>Total Issues: ${data.length}</h3>`;
+
+    data.forEach(issue => {
+        container.innerHTML += `
+            <div class="issue">
+                <b>${issue.title}</b><br>
+                ${issue.description}<br>
+                ${issue.issue_type}<br>
+                📍 ${issue.latitude}, ${issue.longitude}
+                ${issue.image ? `<br><img src="/media/${issue.image}" width="100">` : ""}
+            </div>
+        `;
+    });
+}
+
+// LOCATION
+function getLocation() {
+    navigator.geolocation.getCurrentPosition(pos => {
+        lat.value = pos.coords.latitude;
+        lng.value = pos.coords.longitude;
+    });
+}
+
+</script>
+
+</body>
+</html>
